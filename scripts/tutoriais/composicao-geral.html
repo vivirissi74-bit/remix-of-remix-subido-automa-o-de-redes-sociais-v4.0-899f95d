@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Conecte o essencial</title>
+    <link rel="stylesheet" href="../../src/design-system/fonts/fonts.css" />
+    <link rel="stylesheet" href="../../src/design-system/tokens.css" />
+    <link rel="stylesheet" href="./estilo.css" />
+    <style>
+      /* legenda deste vídeo: frases mais longas, quebram em duas linhas */
+      #legenda {
+        white-space: normal;
+        width: max-content;
+        max-width: 1560px;
+        font-size: 38px;
+      }
+      .ladrilho svg,
+      .ladrilho img {
+        width: 56%;
+        height: 56%;
+      }
+      /* ---- cena 1: o que precisa de conexão */
+      #servicos {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 56px;
+        padding-bottom: 120px;
+      }
+      #servicos h2 {
+        margin: 0;
+        font-size: 60px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .cartoes {
+        display: flex;
+        gap: 36px;
+      }
+      .cartao {
+        width: 340px;
+        padding: 40px 32px;
+        border-radius: 28px;
+        border: 1px solid rgba(10, 31, 59, 0.1);
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        text-align: center;
+      }
+      .cartao .ladrilho {
+        width: 112px;
+        height: 112px;
+        border-radius: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(10, 31, 59, 0.08);
+        background: #fff;
+      }
+      .cartao b {
+        font-size: 36px;
+        font-weight: 500;
+      }
+      .cartao span {
+        font-size: 28px;
+        color: #4f596b;
+      }
+      /* ---- tela do app (cenas 2, 3, 5, 6, 7) */
+      #tela {
+        background: #f6f7f9;
+      }
+      .pagina {
+        position: absolute;
+        left: 260px;
+        top: 90px;
+        width: 1400px;
+      }
+      .pagina .eyebrow {
+        font-size: 24px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #4f596b;
+      }
+      .pagina h2 {
+        margin: 10px 0 8px;
+        font-size: 64px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .pagina p {
+        margin: 0 0 40px;
+        font-size: 30px;
+        color: #4f596b;
+      }
+      .lista {
+        border-radius: 26px;
+        border: 1px solid rgba(10, 31, 59, 0.1);
+        background: #fff;
+        overflow: hidden;
+        transform-origin: top center;
+      }
+      .item-l {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding: 20px 34px;
+        border-top: 1px solid rgba(10, 31, 59, 0.08);
+        font-size: 34px;
+        font-weight: 500;
+      }
+      .item-l:first-child {
+        border-top: 0;
+      }
+      .item-l.marcado {
+        background: rgba(10, 31, 59, 0.06);
+      }
+      .item-l .ladrilho {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(10, 31, 59, 0.08);
+        background: #fff;
+        flex: none;
+      }
+      .item-l .nome {
+        flex: 1;
+      }
+      .estado {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 52px;
+        padding: 0 22px;
+        border-radius: 999px;
+        font-size: 26px;
+        font-weight: 500;
+        border: 1px solid rgba(10, 31, 59, 0.16);
+        color: #4f596b;
+        background: #fff;
+      }
+      .estado.ok {
+        border-color: #0a1f3b;
+        color: #0a1f3b;
+        background: rgba(10, 31, 59, 0.04);
+      }
+      .estado svg {
+        width: 26px;
+        height: 26px;
+      }
+      .veu-app {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 31, 59, 0.28);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .tutorial {
+        margin-top: 8px;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        background: #0a1f3b;
+      }
+      .tutorial img {
+        display: block;
+        width: 100%;
+      }
+      .tutorial .barra-video {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 24px;
+        height: 8px;
+        border-radius: 8px;
+        background: rgba(10, 31, 59, 0.15);
+      }
+      .tutorial .barra-video i {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 8px;
+        background: #0a1f3b;
+      }
+      .tutorial .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 110px;
+        height: 110px;
+        margin: -55px 0 0 -55px;
+        border-radius: 50%;
+        background: rgba(10, 31, 59, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tutorial .play svg {
+        width: 46px;
+        height: 46px;
+        margin-left: 6px;
+      }
+      .legenda-video {
+        margin-top: 18px;
+        font-size: 26px;
+        color: #4f596b;
+      }
+      /* ---- cena 4: painel do serviço (genérico) */
+      #painel {
+        background: rgba(10, 31, 59, 0.04);
+      }
+      #painel .janela {
+        position: absolute;
+        left: 230px;
+        top: 90px;
+        width: 1460px;
+        height: 760px;
+        border-radius: 28px;
+        background: #fff;
+        border: 1px solid rgba(10, 31, 59, 0.1);
+        box-shadow: 0 30px 80px rgba(10, 31, 59, 0.18);
+        overflow: hidden;
+      }
+      #painel .barra-p {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 30px;
+        border-bottom: 1px solid rgba(10, 31, 59, 0.08);
+        background: #f6f7f9;
+      }
+      #painel .barra-p i {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: rgba(10, 31, 59, 0.16);
+      }
+      #painel .barra-p span {
+        margin-left: 20px;
+        font-size: 26px;
+        color: #4f596b;
+      }
+      #painel .corpo {
+        padding: 60px 70px;
+      }
+      #painel .cabeca-p {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #painel h3 {
+        margin: 0;
+        font-size: 56px;
+        font-weight: 500;
+      }
+      #painel .linha-chave {
+        margin-top: 60px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(10, 31, 59, 0.12);
+        font-size: 32px;
+        font-family: "Geist Mono", ui-monospace, monospace;
+      }
+      #painel .linha-chave .valor {
+        flex: 1;
+        letter-spacing: 0.06em;
+      }
+      .botao-q {
+        width: 76px;
+        height: 76px;
+        border-radius: 18px;
+        border: 1.5px solid rgba(10, 31, 59, 0.3);
+        background: #fff;
+        color: #0a1f3b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .botao-q svg {
+        width: 34px;
+        height: 34px;
+      }
+      /* ---- cena 6: cartão do conector */
+      .cartao-claude {
+        margin-top: 28px;
+        border-radius: 26px;
+        border: 1px solid rgba(10, 31, 59, 0.1);
+        background: #fff;
+        padding: 40px 44px;
+      }
+      .cartao-claude .topo-c {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 38px;
+        font-weight: 500;
+      }
+      .cartao-claude .topo-c .ladrilho {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(10, 31, 59, 0.08);
+      }
+      .cartao-claude p {
+        margin: 18px 0 30px;
+        font-size: 30px;
+        color: #4f596b;
+      }
+      .passos-c {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 34px;
+      }
+      .passo-c {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 22px 14px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(10, 31, 59, 0.14);
+        font-size: 26px;
+        white-space: nowrap;
+        background: #fff;
+      }
+      .passo-c b {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid #0a1f3b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="gancho" class="cena">
+      <div class="ladrilho">
+        <svg viewBox="0 0 267.5 247">
+          <path
+            fill="#0a1f3b"
+            d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+          />
+        </svg>
+      </div>
+      <div class="sobrancelha">Automação de Redes Sociais</div>
+      <h1 data-texto="tituloGancho"></h1>
+      <p data-texto="linhaGancho"></p>
+    </section>
+
+    <section id="servicos" class="cena">
+      <h2>Ações que pedem um serviço seu</h2>
+      <div class="cartoes" id="cartoes"></div>
+    </section>
+
+    <section id="tela" class="cena">
+      <div class="pagina" id="pagina">
+        <div class="eyebrow" data-texto="app.eyebrow"></div>
+        <h2 data-texto="app.titulo"></h2>
+        <p data-texto="app.texto"></p>
+        <div class="lista" id="lista"></div>
+        <div class="cartao-claude" id="cartao-claude">
+          <div class="topo-c">
+            <span class="ladrilho" id="logo-claude"></span
+            ><span data-texto="app.claudeTitulo"></span>
+          </div>
+          <p data-texto="app.claudeTexto"></p>
+          <div class="botao navy" id="btn-claude"><span data-texto="app.claudeBotao"></span></div>
+          <div class="passos-c" id="passos-c"></div>
+        </div>
+      </div>
+      <div class="veu-app" id="veu-app">
+        <div class="modal" id="modal">
+          <div class="topo"><span class="ladrilho" id="logo-modal"></span><span>Zernio</span></div>
+          <svg
+            class="fechar"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#0a1f3b"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <div id="m-video">
+            <div class="tutorial">
+              <img id="capa" alt="" />
+              <div class="play">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z" /></svg>
+              </div>
+              <div class="barra-video"><i id="progresso"></i></div>
+            </div>
+            <div class="legenda-video">
+              <span data-texto="app.videoDuracao"></span> · <span data-texto="app.video"></span>
+            </div>
+          </div>
+          <div id="m-chave" style="display: none">
+            <p class="descricao" style="margin: 26px 0 36px">
+              Publica as peças aprovadas nas suas redes.
+            </p>
+            <label data-texto="app.rotulo"></label>
+            <div class="entrada" id="app-campo"><span id="app-valor"></span></div>
+            <div class="rodape">
+              <div class="botao navy" id="app-salvar">
+                <span id="app-salvar-giro"></span><span id="app-salvar-texto"></span>
+              </div>
+            </div>
+          </div>
+          <div class="sucesso" id="sucesso" style="display: none">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10.25" stroke="rgba(10,31,59,0.1)" stroke-width="1.5" />
+              <circle
+                id="anel"
+                cx="12"
+                cy="12"
+                r="10.25"
+                stroke="#12703f"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-dasharray="64.5"
+                transform="rotate(-90 12 12)"
+              />
+              <path
+                fill="#0a1f3b"
+                transform="translate(7.1 7.45) scale(0.0366)"
+                d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+              />
+              <g id="selo" style="transform-origin: 19px 19px; transform-box: view-box">
+                <circle cx="19" cy="19" r="4.6" fill="#12703f" stroke="#fff" stroke-width="1.2" />
+                <path
+                  d="M16.9 19.1l1.5 1.5 2.8-3.1"
+                  stroke="#fff"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </svg>
+            <b data-texto="app.tudoCerto"></b>
+            <span>Zernio conectado.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="painel" class="cena">
+      <div class="janela">
+        <div class="barra-p"><i></i><i></i><i></i><span data-texto="painel.marca"></span></div>
+        <div class="corpo">
+          <div class="cabeca-p">
+            <h3 data-texto="painel.titulo"></h3>
+            <div class="botao navy" id="btn-criar"><span data-texto="painel.criar"></span></div>
+          </div>
+          <div class="linha-chave" id="linha-chave">
+            <span class="valor" data-texto="painel.chave"></span>
+            <span class="botao-q" id="btn-copiar"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fim" class="cena">
+      <svg class="selo-fim" viewBox="0 0 24 24" fill="none" style="width: 190px; height: 190px">
+        <circle cx="12" cy="12" r="10.25" stroke="rgba(10,31,59,0.1)" stroke-width="1.5" />
+        <circle
+          id="anel-fim"
+          cx="12"
+          cy="12"
+          r="10.25"
+          stroke="#12703f"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-dasharray="64.5"
+          transform="rotate(-90 12 12)"
+        />
+        <path
+          fill="#0a1f3b"
+          transform="translate(7.1 7.45) scale(0.0366)"
+          d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+        />
+        <g id="selo-fim" style="transform-origin: 19px 19px; transform-box: view-box">
+          <circle cx="19" cy="19" r="4.6" fill="#12703f" stroke="#fff" stroke-width="1.2" />
+          <path
+            d="M16.9 19.1l1.5 1.5 2.8-3.1"
+            stroke="#fff"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </g>
+      </svg>
+      <h1 data-texto="tituloFim"></h1>
+      <p data-texto="linhaFim"></p>
+    </section>
+
+    <div id="legenda"><b id="legenda-n"></b><span id="legenda-t"></span></div>
+    <div id="onda"></div>
+    <svg id="cursor" viewBox="0 0 24 24">
+      <path
+        d="M4 2l16 9.5-7 1.5-3.5 7z"
+        fill="#111"
+        stroke="#fff"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const curvas = {
+        lin: (x) => x,
+        out: (x) => 1 - Math.pow(1 - x, 3),
+        inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+        mola: (x) => {
+          const c1 = 1.70158,
+            c3 = c1 + 1;
+          return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        },
+      };
+      const p = (t, a, b, c = "out") => (t <= a ? 0 : t >= b ? 1 : curvas[c]((t - a) / (b - a)));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const pega = (o, c) => c.split(".").reduce((x, k) => (x ? x[k] : undefined), o);
+      const mostra = (s, sim, modo = "flex") => ($(s).style.display = sim ? modo : "none");
+      let D, E;
+      const logoHtml = (l) =>
+        l.img
+          ? `<img src="${l.img}" alt="">`
+          : `<svg viewBox="${l.viewBox}"><path d="${l.d}" fill="${l.color}"/></svg>`;
+      const ICONE_COPIAR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>`;
+      const ICONE_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+
+      // linhas da lista: os 4 serviços do essencial e o Claude
+      // o Zernio conecta na cena 5; os outros e o Claude na cena 7
+      const CHECKS = [27.6, 35.0, 35.4, 35.8, 36.2];
+      window.__montar = (dados, eventos) => {
+        D = dados;
+        E = eventos;
+        document
+          .querySelectorAll("[data-texto]")
+          .forEach((el) => (el.textContent = pega(D, el.dataset.texto) ?? ""));
+        $("#cartoes").innerHTML = D.servicos
+          .map(
+            (s) =>
+              `<div class="cartao"><span class="ladrilho">${logoHtml(s.logo)}</span><b>${s.acao}</b><span>${s.nome}</span></div>`,
+          )
+          .join("");
+        $("#lista").innerHTML = [...D.servicos, { nome: "Claude", logo: D.logoClaude }]
+          .map(
+            (s, i) =>
+              `<div class="item-l" id="item-${i}"><span class="ladrilho">${logoHtml(s.logo)}</span><span class="nome">${s.nome}</span><span class="estado" id="estado-${i}"></span></div>`,
+          )
+          .join("");
+        $("#logo-claude").innerHTML = logoHtml(D.logoClaude);
+        $("#logo-modal").innerHTML = logoHtml(D.servicos[0].logo);
+        $("#passos-c").innerHTML = D.app.claudePassos
+          .map((x, i) => `<div class="passo-c" id="pc-${i}"><b>${i + 1}</b>${x}</div>`)
+          .join("");
+        $("#capa").src = D.capaVideo;
+      };
+
+      const ultimo = {};
+      function centro(sel) {
+        if (typeof sel !== "string") return sel;
+        const el = $(sel);
+        const r = el ? el.getBoundingClientRect() : null;
+        if (r && r.width > 0) ultimo[sel] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        return ultimo[sel] ?? null;
+      }
+      const BLOCOS = [
+        { ini: 13.0, fim: 15.0, de: { x: 1500, y: 900 }, mov: [[13.2, 14.0, "#item-0"]] },
+        {
+          ini: 18.5,
+          fim: 23.4,
+          de: { x: 1200, y: 900 },
+          mov: [
+            [18.8, 19.5, "#btn-criar"],
+            [20.6, 21.3, "#btn-copiar"],
+            [22.2, 22.9, { x: 1560, y: 780 }],
+          ],
+        },
+        {
+          ini: 23.8,
+          fim: 28.6,
+          de: { x: 1400, y: 840 },
+          mov: [
+            [24.0, 24.9, "#app-campo"],
+            [26.0, 26.8, "#app-salvar"],
+            [27.8, 28.4, { x: 1600, y: 800 }],
+          ],
+        },
+        {
+          ini: 29.0,
+          fim: 34.0,
+          de: { x: 1300, y: 840 },
+          mov: [
+            [29.4, 30.3, "#btn-claude"],
+            [31.4, 32.4, { x: 1600, y: 800 }],
+          ],
+        },
+      ];
+      function posCursor(t) {
+        for (const b of BLOCOS) {
+          if (t < b.ini || t >= b.fim) continue;
+          let pos = centro(b.de);
+          for (const [a, z, alvo] of b.mov) {
+            const fimPos = centro(alvo) ?? pos;
+            if (t >= z) pos = fimPos;
+            else if (t > a) {
+              const k = curvas.inOut((t - a) / (z - a));
+              pos = { x: lerp(pos.x, fimPos.x, k), y: lerp(pos.y, fimPos.y, k) };
+              break;
+            } else break;
+          }
+          return pos;
+        }
+        return null;
+      }
+      const aperta = (sel, t, c) =>
+        ($(sel).style.transform = t >= c && t < c + 0.15 ? "scale(0.96)" : "none");
+      function entra(el, t, a, dy = 24) {
+        const k = p(t, a, a + 0.45, "out");
+        el.style.opacity = k;
+        el.style.transform = `translateY(${lerp(dy, 0, k)}px)`;
+      }
+
+      window.__seek = (t) => {
+        // ---- gancho
+        mostra("#gancho", t < 2.4);
+        if (t < 2.4) {
+          const g = $("#gancho");
+          const lad = g.querySelector(".ladrilho");
+          lad.style.transform = `scale(${lerp(0.6, 1, p(t, 0.05, 0.6, "mola"))})`;
+          lad.style.opacity = p(t, 0.05, 0.3);
+          [".sobrancelha", "h1", "p"].forEach((s, i) =>
+            entra(g.querySelector(s), t, 0.25 + i * 0.12, 18),
+          );
+          g.style.opacity = 1 - p(t, 2.1, 2.4, "inOut");
+        }
+
+        // ---- cena 1: serviços
+        const em1 = t >= 2.4 && t < 7.8;
+        mostra("#servicos", em1);
+        if (em1) {
+          entra($("#servicos h2"), t, 2.45);
+          document.querySelectorAll(".cartao").forEach((c, i) => {
+            const a = 2.9 + i * 0.6;
+            const k = p(t, a, a + 0.5, "mola");
+            c.style.opacity = p(t, a, a + 0.25);
+            c.style.transform = `translateY(${lerp(40, 0, k)}px) scale(${lerp(0.9, 1, k)})`;
+          });
+          $("#servicos").style.opacity = 1 - p(t, 7.5, 7.8, "inOut");
+        }
+
+        // ---- tela do app (cenas 2, 3, 5, 6, 7)
+        const emTela = (t >= 7.8 && t < 18.0) || (t >= 23.4 && t < 37.0);
+        mostra("#tela", emTela, "block");
+        if (emTela) {
+          const pg = $("#pagina");
+          const k0 = p(t, 7.8, 8.3, "out");
+          pg.style.opacity = t < 12 ? k0 : 1;
+          // lista: o que falta; na cena 7 vira conectado e some
+          CHECKS.forEach((_, i) => {
+            const ok = t >= CHECKS[i];
+            const est = $("#estado-" + i);
+            est.className = "estado" + (ok ? " ok" : "");
+            est.innerHTML = ok ? ICONE_OK + D.app.conectado : D.app.falta;
+            if (t < 12.6) entra($("#item-" + i), t, 8.3 + i * 0.25, 16);
+            else (($("#item-" + i).style.opacity = 1), ($("#item-" + i).style.transform = "none"));
+          });
+          $("#item-0").classList.toggle("marcado", t >= 13.9 && t < 18.0);
+          // cartão do Claude só na cena 6
+          const emClaude = t >= 28.8 && t < 34.2;
+          mostra("#cartao-claude", emClaude, "block");
+          $("#lista").style.display = emClaude ? "none" : "block";
+          if (emClaude) {
+            entra($("#cartao-claude"), t, 28.85);
+            aperta("#btn-claude", t, 30.6);
+            D.app.claudePassos.forEach((_, i) => entra($("#pc-" + i), t, 31.1 + i * 0.6, 14));
+          }
+          // cena 7: a lista encolhe e some
+          const some = p(t, 36.6, 37.0, "inOut");
+          $("#lista").style.transform = `scaleY(${1 - some * 0.9})`;
+          pg.style.opacity = t >= 34.2 ? 1 - some : pg.style.opacity;
+          // modal: vídeo (cena 3) e chave (cena 5)
+          const emModal = (t >= 14.5 && t < 18.0) || (t >= 23.4 && t < 28.8);
+          mostra("#veu-app", emModal);
+          if (emModal) {
+            $("#veu-app").style.opacity = t < 18 ? p(t, 14.5, 14.8) : p(t, 23.4, 23.7);
+            const m = $("#modal");
+            const a = t < 18 ? 14.5 : 23.4;
+            const k = p(t, a, a + 0.4, "out");
+            const sai = t < 18 ? p(t, 17.7, 18.0, "inOut") : p(t, 28.5, 28.8, "inOut");
+            m.style.transform = `translateY(${lerp(30, 0, k)}px) scale(${lerp(0.96, 1, k)})`;
+            m.style.opacity = k * (1 - sai);
+            const video = t < 18;
+            mostra("#m-video", video, "block");
+            mostra("#m-chave", !video, "block");
+            if (video) {
+              $("#progresso").style.width = 100 * p(t, 15.0, 17.7, "lin") + "%";
+              $(".tutorial .play").style.opacity = 1 - p(t, 14.9, 15.1);
+            } else {
+              $("#app-campo").classList.toggle("foco", t >= 25.2 && t < 27.0);
+              const colou = t >= 25.8;
+              const n = Math.round(22 * p(t, 25.8, 25.95, "lin"));
+              $("#app-valor").innerHTML = colou
+                ? `<span class="pontos">${"•".repeat(n)}</span>`
+                : `<span class="ph">${D.app.placeholder}</span>`;
+              const salvando = t >= 27.0 && t < 27.6;
+              aperta("#app-salvar", t, 27.0);
+              $("#app-salvar").classList.toggle("desligado", !colou);
+              $("#app-salvar-texto").textContent = salvando ? D.app.conferindo : D.app.conectar;
+              $("#app-salvar-giro").innerHTML = salvando
+                ? `<svg class="giro" viewBox="0 0 24 24" fill="none" style="transform:rotate(${(t - 27) * 720}deg)"><circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,.3)" stroke-width="2"/><path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`
+                : "";
+              const ok = t >= 27.6;
+              $("#m-chave").style.visibility = ok ? "hidden" : "visible";
+              $("#modal .topo").style.visibility = ok ? "hidden" : "visible";
+              mostra("#sucesso", ok);
+              if (ok) {
+                const s = $("#sucesso");
+                const ent = p(t, 27.6, 28.0, "mola");
+                s.querySelector("svg").style.transform = `scale(${lerp(0.6, 1, ent)})`;
+                s.querySelector("svg").style.opacity = p(t, 27.6, 27.8);
+                $("#anel").style.strokeDashoffset = 64.5 * (1 - p(t, 27.7, 28.3, "out"));
+                $("#selo").style.transform = `scale(${p(t, 28.1, 28.45, "mola")})`;
+                s.querySelectorAll("b,span").forEach(
+                  (el, i) => (el.style.opacity = p(t, 27.9 + i * 0.1, 28.3 + i * 0.1)),
+                );
+              }
+            }
+          }
+        }
+
+        // ---- cena 4: painel do serviço
+        const em4 = t >= 18.0 && t < 23.4;
+        mostra("#painel", em4, "block");
+        if (em4) {
+          const j = $("#painel .janela");
+          const k = p(t, 18.0, 18.5, "out");
+          j.style.opacity = k * (1 - p(t, 23.1, 23.4, "inOut"));
+          j.style.transform = `translateY(${lerp(50, 0, k)}px) scale(${lerp(0.96, 1, k)})`;
+          aperta("#btn-criar", t, 19.8);
+          const lc = $("#linha-chave");
+          lc.style.visibility = t >= 20.1 ? "visible" : "hidden";
+          entra(lc, t, 20.1, 20);
+          $("#btn-copiar").innerHTML = t >= 21.65 ? ICONE_OK : ICONE_COPIAR;
+          aperta("#btn-copiar", t, 21.6);
+        }
+
+        // ---- fim
+        const emFim = t >= 37.0;
+        mostra("#fim", emFim);
+        if (emFim) {
+          [...$("#fim").children].forEach((el, i) => entra(el, t, 37.05 + i * 0.12, 20));
+          $("#anel-fim").style.strokeDashoffset = 64.5 * (1 - p(t, 37.2, 37.8, "out"));
+          $("#selo-fim").style.transform = `scale(${p(t, 37.7, 38.05, "mola")})`;
+        }
+
+        // ---- legenda
+        const janelas = [
+          [2.7, 7.8],
+          [8.0, 12.6],
+          [12.8, 18.0],
+          [18.2, 23.4],
+          [23.6, 28.8],
+          [29.0, 34.2],
+          [34.4, 37.0],
+        ];
+        const i = janelas.findIndex(([a, z]) => t >= a && t < z);
+        mostra("#legenda", i >= 0);
+        if (i >= 0) {
+          const [a, z] = janelas[i];
+          $("#legenda-n").textContent = String(i + 1);
+          $("#legenda-t").textContent = D.passos[i];
+          const leg = $("#legenda");
+          const k = p(t, a, a + 0.35, "out");
+          leg.style.opacity = k * (1 - p(t, z - 0.25, z, "inOut"));
+          leg.style.transform = `translateX(-50%) translateY(${lerp(20, 0, k)}px)`;
+        }
+
+        // ---- cursor e ondinha
+        const pos = posCursor(t);
+        const cur = $("#cursor");
+        cur.style.display = pos ? "block" : "none";
+        if (pos) cur.style.transform = `translate(${pos.x - 6}px, ${pos.y - 4}px)`;
+        const clique = E.cliques.find((c) => t >= c && t < c + 0.5);
+        const onda = $("#onda");
+        if (clique !== undefined && pos) {
+          const k = (t - clique) / 0.5;
+          const cp = posCursor(clique) || pos;
+          onda.style.display = "block";
+          onda.style.left = cp.x + "px";
+          onda.style.top = cp.y + "px";
+          onda.style.transform = `scale(${lerp(0.3, 1.5, curvas.out(k))})`;
+          onda.style.opacity = 1 - k;
+        } else onda.style.display = "none";
+      };
+    </script>
+  </body>
+</html>

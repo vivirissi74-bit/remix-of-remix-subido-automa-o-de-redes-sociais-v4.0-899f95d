@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Como pegar a chave</title>
+    <!-- fontes e tokens do próprio app: o vídeo fala a língua visual da tela -->
+    <link rel="stylesheet" href="../../src/design-system/fonts/fonts.css" />
+    <link rel="stylesheet" href="../../src/design-system/tokens.css" />
+    <link rel="stylesheet" href="./estilo.css" />
+  </head>
+  <body>
+    <section id="gancho" class="cena">
+      <div class="ladrilho" data-logo></div>
+      <div class="sobrancelha">Automação de Redes Sociais</div>
+      <h1 data-texto="tituloGancho"></h1>
+      <p data-texto="linhaGancho"></p>
+    </section>
+
+    <div id="navegador">
+      <div class="barra">
+        <div class="bolinhas"><i></i><i></i><i></i></div>
+        <div class="endereco">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4f596b" stroke-width="2">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          <span id="url"></span><span class="caret" id="caret"></span>
+        </div>
+      </div>
+      <div class="console" id="console">
+        <aside class="lateral" id="lateral"></aside>
+        <main class="principal">
+          <div id="pagina-inicio">
+            <div class="cabeca">
+              <div>
+                <h2 data-texto="console.inicioTitulo"></h2>
+                <p data-texto="console.inicioTexto"></p>
+              </div>
+            </div>
+          </div>
+          <div id="pagina-chaves" style="display: none">
+            <div class="cabeca">
+              <div>
+                <h2 data-texto="console.paginaTitulo"></h2>
+                <p data-texto="console.paginaTexto"></p>
+              </div>
+              <div class="botao-c" id="btn-criar"><span data-texto="console.criar"></span></div>
+            </div>
+            <div class="linhas" id="lista"></div>
+          </div>
+          <div class="carregando" id="carregando">
+            <i style="left: 64px; top: 64px; width: 420px; height: 44px"></i>
+            <i style="left: 64px; top: 140px; width: 700px"></i>
+            <i
+              style="left: 64px; top: 240px; width: 1100px; height: 300px; border-radius: 16px"
+            ></i>
+          </div>
+        </main>
+        <div class="veu" id="veu">
+          <div class="dialogo" id="dialogo-criar">
+            <h3 data-texto="console.dialogoTitulo"></h3>
+            <p class="nota" data-texto="console.dialogoNota"></p>
+            <div id="campos"></div>
+            <div class="acoes-c">
+              <div class="botao-c claro" data-texto="console.cancelar"></div>
+              <div class="botao-c" id="btn-confirmar">
+                <span data-texto="console.confirmar"></span>
+              </div>
+            </div>
+          </div>
+          <div class="dialogo" id="dialogo-chave" style="display: none">
+            <h3 data-texto="revelar.titulo"></h3>
+            <p class="nota" data-texto="revelar.nota"></p>
+            <div id="chaves"></div>
+            <div class="acoes-c">
+              <div class="botao-c claro" data-texto="revelar.fechar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="app" class="cena">
+      <div class="fundo-app"></div>
+      <div class="modal" id="modal">
+        <div id="formulario">
+          <div class="topo">
+            <span class="ladrilho" data-logo></span><span data-texto="app.nome"></span>
+          </div>
+          <svg
+            class="fechar"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#0a1f3b"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <p class="descricao" data-texto="app.descricao"></p>
+          <label data-texto="app.rotulo"></label>
+          <div class="entrada" id="app-campo"><span id="app-valor"></span></div>
+          <div class="rodape">
+            <div class="botao navy" id="app-salvar">
+              <span id="app-salvar-giro"></span><span id="app-salvar-texto">Conectar</span>
+            </div>
+          </div>
+        </div>
+        <div class="sucesso" id="sucesso" style="display: none">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10.25" stroke="rgba(10,31,59,0.1)" stroke-width="1.5" />
+            <circle
+              id="anel"
+              cx="12"
+              cy="12"
+              r="10.25"
+              stroke="#12703f"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-dasharray="64.5"
+              transform="rotate(-90 12 12)"
+            />
+            <path
+              fill="#0a1f3b"
+              transform="translate(7.1 7.45) scale(0.0366)"
+              d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+            />
+            <g id="selo" style="transform-origin: 19px 19px; transform-box: view-box">
+              <circle cx="19" cy="19" r="4.6" fill="#12703f" stroke="#fff" stroke-width="1.2" />
+              <path
+                d="M16.9 19.1l1.5 1.5 2.8-3.1"
+                stroke="#fff"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+          </svg>
+          <b>Tudo certo</b>
+          <span data-texto="app.conectado"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="fim" class="cena">
+      <svg class="glifo" viewBox="0 0 267.5 247">
+        <path
+          fill="#0a1f3b"
+          d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+        />
+      </svg>
+      <h1>Pronto: a chave está no app</h1>
+      <p data-texto="linhaFim"></p>
+    </section>
+
+    <div id="legenda"><b id="legenda-n"></b><span id="legenda-t"></span></div>
+    <div id="onda"></div>
+    <svg id="cursor" viewBox="0 0 24 24">
+      <path
+        d="M4 2l16 9.5-7 1.5-3.5 7z"
+        fill="#111"
+        stroke="#fff"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <script>
+      // Cada quadro é função pura do tempo: __seek(t) desenha o instante t.
+      const $ = (s) => document.querySelector(s);
+      const curvas = {
+        lin: (x) => x,
+        out: (x) => 1 - Math.pow(1 - x, 3),
+        inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+        mola: (x) => {
+          const c1 = 1.70158,
+            c3 = c1 + 1;
+          return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        },
+      };
+      const p = (t, a, b, c = "out") => (t <= a ? 0 : t >= b ? 1 : curvas[c]((t - a) / (b - a)));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const pega = (obj, caminho) =>
+        caminho.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
+      let D, E;
+
+      function logoHtml(logo) {
+        if (logo.img) return `<img src="${logo.img}" alt="">`;
+        return `<svg viewBox="${logo.viewBox}"><path d="${logo.d}" fill="${logo.color}"/></svg>`;
+      }
+
+      window.__montar = (dados, eventos) => {
+        D = dados;
+        E = eventos;
+        document.querySelectorAll("[data-texto]").forEach((el) => {
+          el.textContent = pega(D, el.dataset.texto) ?? "";
+        });
+        document.querySelectorAll("[data-logo]").forEach((el) => (el.innerHTML = logoHtml(D.logo)));
+        const c = D.console;
+        const raiz = $("#console").style;
+        for (const [k, v] of Object.entries(c.tema)) raiz.setProperty("--c-" + k, v);
+        // menu lateral
+        $("#lateral").innerHTML =
+          `<div class="marca-console">${logoHtml(D.logoConsole || D.logo)}<span>${c.marca}</span></div>` +
+          c.menu
+            .map((m, i) =>
+              m.grupo
+                ? `<div class="item grupo">${m.grupo}</div>`
+                : `<div class="item${i === c.menuInicial ? " ativo" : ""}" data-i="${i}" ${i === c.menuAlvo ? 'id="nav-alvo"' : ""}><i></i><span>${m.rotulo}</span></div>`,
+            )
+            .join("");
+        $("#lista").innerHTML = c.lista
+          ? c.lista
+              .map((l) => `<div class="linha"><span>${l[0]}</span><span>${l[1]}</span></div>`)
+              .join("")
+          : `<div class="vazio">${c.vazio || ""}</div>`;
+        const seta = `<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>`;
+        $("#campos").innerHTML = c.campos
+          .map((f, i) => {
+            if (f.alternar !== undefined) {
+              return `<div class="campo-c alt" id="campo-${i}"><label>${f.rotulo}</label><span class="interruptor${f.alternar ? " on" : ""}"><i></i></span></div>`;
+            }
+            const dentro = f.digitar
+              ? `<span id="digitado-${i}"></span>`
+              : f.valor
+                ? `<span>${f.valor}</span>${f.seletor ? seta : ""}`
+                : `<span class="ph">${f.placeholder || ""}</span>`;
+            return `<div class="campo-c"><label>${f.rotulo}</label><div class="caixa-c${f.seletor ? " sel" : ""}" id="campo-${i}">${dentro}</div></div>`;
+          })
+          .join("");
+        $("#chaves").innerHTML = D.revelar.linhas
+          .map(
+            (l, i) =>
+              `<div class="chave">${l.rotulo ? `<span class="rotulo">${l.rotulo}</span>` : ""}<span class="valor">${l.valor}</span><span class="botao-c${D.revelar.copiar ? "" : " icone"}" id="btn-copiar${i ? "-" + (i + 1) : ""}"></span></div>`,
+          )
+          .join("");
+      };
+
+      // rótulo do copiar não confirmado na documentação: só o ícone
+      const ICONE_COPIAR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>`;
+      const ICONE_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+      function rotuloCopiar(copiado) {
+        if (!D.revelar.copiar) return copiado ? ICONE_OK : ICONE_COPIAR;
+        return copiado ? D.revelar.copiado : D.revelar.copiar;
+      }
+
+      // Alvo escondido (o diálogo trocou) não tem caixa: vale o último lugar em que
+      // ele estava. O renderizador anda do quadro 0 ao fim, então o lugar já existe.
+      const ultimoLugar = {};
+      function centro(sel) {
+        if (typeof sel !== "string") return sel;
+        const el = $(sel);
+        const r = el ? el.getBoundingClientRect() : null;
+        if (r && r.width > 0) {
+          ultimoLugar[sel] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        }
+        return ultimoLugar[sel] ?? null;
+      }
+
+      // trilhas do cursor: cada bloco tem início, fim, ponto de partida e movimentos
+      function blocosDoCursor() {
+        const dois = D.revelar.linhas.length > 1;
+        return [
+          {
+            ini: 4.8,
+            fim: 15.0,
+            de: { x: 1180, y: 760 },
+            mov: [
+              [4.8, 5.3, "#nav-alvo"],
+              [7.2, 7.75, "#btn-criar"],
+              [8.0, 8.4, "#campo-0"],
+              [9.95, 10.7, "#btn-confirmar"],
+              [11.9, 12.5, "#btn-copiar"],
+              ...(dois ? [[13.2, 13.7, "#btn-copiar-2"]] : []),
+              [14.0, 14.8, { x: 1500, y: 780 }],
+            ],
+          },
+          {
+            ini: 15.3,
+            fim: 21.0,
+            de: { x: 1400, y: 940 },
+            mov: [
+              [15.4, 16.1, "#app-campo"],
+              [17.1, 17.9, "#app-salvar"],
+              [18.7, 19.4, { x: 1560, y: 930 }],
+            ],
+          },
+        ];
+      }
+
+      function posCursor(t) {
+        for (const b of blocosDoCursor()) {
+          if (t < b.ini || t >= b.fim) continue;
+          let pos = centro(b.de);
+          for (const [a, z, alvo] of b.mov) {
+            const fimPos = centro(alvo) ?? pos;
+            if (t >= z) pos = fimPos;
+            else if (t > a) {
+              const k = curvas.inOut((t - a) / (z - a));
+              pos = { x: lerp(pos.x, fimPos.x, k), y: lerp(pos.y, fimPos.y, k) };
+              break;
+            } else break;
+          }
+          return pos;
+        }
+        return null;
+      }
+
+      function mostra(id, sim, modo = "flex") {
+        $(id).style.display = sim ? modo : "none";
+      }
+
+      function digitado(texto, t, a, z) {
+        return texto.slice(0, Math.round(texto.length * p(t, a, z, "lin")));
+      }
+
+      window.__seek = (t) => {
+        // ---- gancho
+        const emGancho = t < 2.4;
+        mostra("#gancho", emGancho);
+        if (emGancho) {
+          const g = $("#gancho");
+          const lad = g.querySelector(".ladrilho");
+          const k = p(t, 0.05, 0.6, "mola");
+          lad.style.transform = `scale(${lerp(0.6, 1, k)})`;
+          lad.style.opacity = p(t, 0.05, 0.3);
+          const [sob, h1, lin] = [
+            g.querySelector(".sobrancelha"),
+            g.querySelector("h1"),
+            g.querySelector("p"),
+          ];
+          [sob, h1, lin].forEach((el, i) => {
+            const a = 0.25 + i * 0.12;
+            el.style.opacity = p(t, a, a + 0.4);
+            el.style.transform = `translateY(${lerp(18, 0, p(t, a, a + 0.5))}px)`;
+          });
+          // saída: sobe e some no último meio tempo
+          g.style.opacity = 1 - p(t, 2.1, 2.4, "inOut");
+        }
+
+        // ---- navegador (passos 1 a 3)
+        const emNav = t >= 2.4 && t < 15.0;
+        mostra("#navegador", emNav, "block");
+        if (emNav) {
+          const nav = $("#navegador");
+          const entra = p(t, 2.4, 3.0, "out");
+          const sai = p(t, 14.7, 15.0, "inOut");
+          nav.style.transform = `translateY(${lerp(60, 0, entra) - sai * 40}px) scale(${lerp(0.96, 1, entra)})`;
+          nav.style.opacity = entra * (1 - sai);
+          // endereço digitado
+          $("#url").textContent = digitado(D.url, t, 3.0, 4.2);
+          $("#caret").style.opacity =
+            t < 4.2 && Math.floor(t * 2.5) % 2 === 0 ? 1 : t < 4.2 ? 0.2 : 0;
+          // página carrega depois do Enter
+          $("#carregando").style.opacity = 1 - p(t, 4.3, 4.8);
+          $("#carregando").style.display = t < 4.8 ? "block" : "none";
+          // menu: o item da chave acende no clique
+          const clicouMenu = t >= 5.4;
+          document.querySelectorAll(".lateral .item[data-i]").forEach((el) => {
+            const i = Number(el.dataset.i);
+            el.classList.toggle(
+              "ativo",
+              clicouMenu ? i === D.console.menuAlvo : i === D.console.menuInicial,
+            );
+          });
+          const alvo = $("#nav-alvo");
+          if (alvo) alvo.style.transform = t >= 5.4 && t < 5.55 ? "scale(0.97)" : "none";
+          mostra("#pagina-inicio", !clicouMenu, "block");
+          mostra("#pagina-chaves", clicouMenu, "block");
+          $("#pagina-chaves").style.opacity = p(t, 5.45, 5.9);
+          // botão de criar e diálogo
+          $("#btn-criar").style.transform = t >= 7.8 && t < 7.95 ? "scale(0.96)" : "none";
+          const veu = t >= 7.85;
+          mostra("#veu", veu);
+          if (veu) {
+            $("#veu").style.opacity = p(t, 7.85, 8.15);
+            const revelou = t >= 11.4;
+            mostra("#dialogo-criar", !revelou, "block");
+            mostra("#dialogo-chave", revelou, "block");
+            const dlg = revelou ? $("#dialogo-chave") : $("#dialogo-criar");
+            const k = revelou ? p(t, 11.4, 11.75, "out") : p(t, 7.85, 8.25, "out");
+            dlg.style.transform = `translateY(${lerp(24, 0, k)}px) scale(${lerp(0.97, 1, k)})`;
+            dlg.style.opacity = k;
+            D.console.campos.forEach((f, i) => {
+              const caixa = $("#campo-" + i);
+              caixa.classList.toggle("foco", i === 0 && !!f.digitar && t >= 8.3 && t < 10.0);
+              if (f.digitar) {
+                const txt = digitado(f.digitar, t, 8.4, 9.9);
+                $("#digitado-" + i).innerHTML = txt
+                  ? txt + (t < 9.9 ? '<span class="caret"></span>' : "")
+                  : `<span class="ph">${f.placeholder || ""}</span>`;
+              }
+            });
+            $("#btn-confirmar").style.transform = t >= 10.8 && t < 10.95 ? "scale(0.96)" : "none";
+            // copiar: o botão vira "copiado"
+            const copias = [12.6, 13.8];
+            D.revelar.linhas.forEach((_, i) => {
+              const b = $(i ? "#btn-copiar-" + (i + 1) : "#btn-copiar");
+              const c = copias[i];
+              b.innerHTML = rotuloCopiar(t >= c + 0.05);
+              b.style.transform = t >= c && t < c + 0.15 ? "scale(0.95)" : "none";
+            });
+          }
+        }
+
+        // ---- modal do app (passo 4)
+        const emApp = t >= 15.0 && t < 21.0;
+        mostra("#app", emApp);
+        if (emApp) {
+          const k = p(t, 15.0, 15.45, "out");
+          $("#app .fundo-app").style.opacity = p(t, 15.0, 15.3);
+          $("#modal").style.transform =
+            `translateY(${lerp(30, 0, k)}px) scale(${lerp(0.96, 1, k)})`;
+          $("#modal").style.opacity = k * (1 - p(t, 20.7, 21.0, "inOut"));
+          const foco = t >= 16.2 && t < 18.0;
+          $("#app-campo").classList.toggle("foco", foco);
+          const colou = t >= 16.8;
+          const n = Math.round(22 * p(t, 16.8, 16.95, "lin"));
+          $("#app-valor").innerHTML = colou
+            ? `<span class="pontos">${"•".repeat(n)}</span>`
+            : `<span class="ph">${D.app.placeholder}</span>`;
+          const salvando = t >= 18.0 && t < 18.6;
+          $("#app-salvar").style.transform = t >= 18.0 && t < 18.15 ? "scale(0.96)" : "none";
+          // como no app: "Conectar" só liga com a chave no campo
+          $("#app-salvar").classList.toggle("desligado", !colou);
+          $("#app-salvar-texto").textContent = salvando ? "Conferindo a chave…" : "Conectar";
+          $("#app-salvar-giro").innerHTML = salvando
+            ? `<svg class="giro" viewBox="0 0 24 24" fill="none" style="transform:rotate(${(t - 18) * 720}deg)"><circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,.3)" stroke-width="2"/><path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`
+            : "";
+          const ok = t >= 18.6;
+          $("#formulario").style.visibility = ok ? "hidden" : "visible";
+          mostra("#sucesso", ok);
+          if (ok) {
+            const s = $("#sucesso");
+            const ent = p(t, 18.6, 19.02, "mola");
+            s.querySelector("svg").style.transform = `scale(${lerp(0.6, 1, ent)})`;
+            s.querySelector("svg").style.opacity = p(t, 18.6, 18.8);
+            $("#anel").style.strokeDashoffset = 64.5 * (1 - p(t, 18.72, 19.34, "out"));
+            const selo = p(t, 19.24, 19.62, "mola");
+            $("#selo").style.transform = `scale(${selo})`;
+            s.querySelectorAll("b,span").forEach((el, i) => {
+              el.style.opacity = p(t, 19.0 + i * 0.1, 19.4 + i * 0.1);
+            });
+          }
+        }
+
+        // ---- fim
+        const emFim = t >= 21.0;
+        mostra("#fim", emFim);
+        if (emFim) {
+          const f = $("#fim");
+          [...f.children].forEach((el, i) => {
+            const a = 21.05 + i * 0.12;
+            el.style.opacity = p(t, a, a + 0.4);
+            el.style.transform = `translateY(${lerp(20, 0, p(t, a, a + 0.5))}px)`;
+          });
+        }
+
+        // ---- legenda dos passos
+        const passos = [
+          [2.7, 7.2],
+          [7.4, 11.4],
+          [11.6, 15.0],
+          [15.2, 21.0],
+        ];
+        const i = passos.findIndex(([a, z]) => t >= a && t < z);
+        mostra("#legenda", i >= 0);
+        if (i >= 0) {
+          const [a, z] = passos[i];
+          $("#legenda-n").textContent = String(i + 1);
+          $("#legenda-t").textContent = D.passos[i].replace(/\[([^\]]+)\]/g, "$1");
+          const leg = $("#legenda");
+          const k = p(t, a, a + 0.35, "out");
+          const s = p(t, z - 0.25, z, "inOut");
+          leg.style.opacity = k * (1 - s);
+          leg.style.transform = `translateX(-50%) translateY(${lerp(20, 0, k)}px)`;
+        }
+
+        // ---- cursor e ondinha
+        const pos = posCursor(t);
+        const cur = $("#cursor");
+        cur.style.display = pos ? "block" : "none";
+        if (pos) {
+          cur.style.transform = `translate(${pos.x - 6}px, ${pos.y - 4}px)`;
+        }
+        const clique = E.cliques.find((c) => t >= c && t < c + 0.5);
+        const onda = $("#onda");
+        if (clique !== undefined && pos) {
+          const k = (t - clique) / 0.5;
+          const cp = posCursor(clique) || pos;
+          onda.style.display = "block";
+          onda.style.left = cp.x + "px";
+          onda.style.top = cp.y + "px";
+          onda.style.transform = `scale(${lerp(0.3, 1.5, curvas.out(k))})`;
+          onda.style.opacity = 1 - k;
+        } else onda.style.display = "none";
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,641 @@
+/* Estilo comum das composições dos tutoriais (chaves e conector). */
+:root {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #fff;
+  font-family: "Geist", Inter, system-ui, sans-serif;
+  color: #0a1f3b;
+  -webkit-font-smoothing: antialiased;
+}
+.cena {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+/* ---------- gancho ---------- */
+#gancho {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 34px;
+  text-align: center;
+}
+.ladrilho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(10, 31, 59, 0.12);
+  background: rgba(10, 31, 59, 0.04);
+}
+#gancho .ladrilho {
+  width: 150px;
+  height: 150px;
+  border-radius: 40px;
+}
+#gancho .ladrilho svg,
+#gancho .ladrilho img {
+  width: 82px;
+  height: 82px;
+}
+.sobrancelha {
+  font-size: 26px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(10, 31, 59, 0.55);
+}
+#gancho h1 {
+  margin: 0;
+  font-size: 84px;
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  max-width: 1500px;
+}
+#gancho p {
+  margin: 0;
+  font-size: 36px;
+  color: #4f596b;
+}
+
+/* ---------- navegador + console do provedor ---------- */
+#navegador {
+  display: none;
+  position: absolute;
+  left: 150px;
+  top: 56px;
+  width: 1620px;
+  height: 836px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(10, 31, 59, 0.14);
+  box-shadow: 0 30px 80px rgba(10, 31, 59, 0.16);
+  background: #fff;
+}
+.barra {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 26px;
+  background: #f3f5f8;
+  border-bottom: 1px solid rgba(10, 31, 59, 0.1);
+}
+.bolinhas {
+  display: flex;
+  gap: 12px;
+}
+.bolinhas i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(10, 31, 59, 0.18);
+}
+.endereco {
+  flex: 0 0 980px;
+  height: 46px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(10, 31, 59, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  font-size: 26px;
+  color: #0a1f3b;
+}
+.endereco svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 28px;
+  background: #0a1f3b;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+.console {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: var(--c-fundo);
+  color: var(--c-texto);
+}
+/* os tokens do app pintam título de navy: no console, vale a cor do tema */
+/* o botão do console tem a própria cor (texto do destaque) */
+.console :is(h2, h3, label, p, span):not(.botao-c) {
+  color: inherit;
+}
+.console .cabeca p,
+.console .nota,
+.console .linha,
+.console .vazio {
+  color: var(--c-suave);
+}
+.lateral {
+  width: 390px;
+  flex: none;
+  background: var(--c-lateral);
+  border-right: 1px solid var(--c-borda);
+  padding: 34px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.marca-console {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 34px;
+  font-weight: 600;
+  padding: 0 14px 30px;
+}
+.marca-console svg,
+.marca-console img {
+  width: 46px;
+  height: 46px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-size: 32px;
+  color: var(--c-suave);
+}
+.item i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid currentColor;
+  opacity: 0.6;
+  flex: none;
+}
+.item.ativo {
+  background: var(--c-ativo);
+  color: var(--c-texto);
+  font-weight: 600;
+}
+.item.grupo {
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-top: 22px;
+  color: var(--c-suave);
+  opacity: 0.8;
+}
+.principal {
+  flex: 1;
+  padding: 56px 64px;
+  position: relative;
+}
+.cabeca {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+}
+.cabeca h2 {
+  margin: 0;
+  font-size: 58px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.cabeca p {
+  margin: 14px 0 0;
+  font-size: 30px;
+  color: var(--c-suave);
+  max-width: 760px;
+  line-height: 1.4;
+}
+.botao-c {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 76px;
+  padding: 0 32px;
+  border-radius: var(--c-raio);
+  background: var(--c-destaque);
+  color: var(--c-destaque-texto);
+  font-size: 32px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.botao-c.claro {
+  background: transparent;
+  color: var(--c-texto);
+  border: 1px solid var(--c-borda);
+}
+.linhas {
+  margin-top: 56px;
+  border: 1px solid var(--c-borda);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.linha {
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 32px;
+  font-size: 30px;
+  color: var(--c-suave);
+  border-top: 1px solid var(--c-borda);
+}
+.linha:first-child {
+  border-top: 0;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.vazio {
+  padding: 60px 30px;
+  text-align: center;
+  font-size: 26px;
+  color: var(--c-suave);
+}
+.carregando {
+  position: absolute;
+  inset: 0;
+  background: var(--c-fundo);
+}
+.carregando i {
+  position: absolute;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.14);
+}
+.veu {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.dialogo {
+  width: 1040px;
+  border-radius: 20px;
+  background: var(--c-dialogo);
+  color: var(--c-texto);
+  border: 1px solid var(--c-borda);
+  padding: 52px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+}
+.dialogo h3 {
+  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 600;
+}
+.dialogo .nota {
+  margin: 0 0 30px;
+  font-size: 29px;
+  line-height: 1.4;
+  color: var(--c-suave);
+}
+.campo-c {
+  margin-bottom: 24px;
+}
+.campo-c label {
+  display: block;
+  font-size: 29px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.caixa-c {
+  height: 76px;
+  border-radius: 12px;
+  border: 1px solid var(--c-borda-forte);
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  font-size: 30px;
+  background: var(--c-campo);
+}
+.caixa-c.foco {
+  border-color: var(--c-destaque-borda);
+  box-shadow: 0 0 0 4px var(--c-destaque-anel);
+}
+.caixa-c.sel {
+  justify-content: space-between;
+}
+.caixa-c .seta {
+  width: 26px;
+  height: 26px;
+  color: var(--c-suave);
+}
+.campo-c.alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.campo-c.alt label {
+  margin: 0;
+}
+.interruptor {
+  width: 64px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--c-borda-forte);
+  position: relative;
+}
+.interruptor i {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+}
+.interruptor.on {
+  background: var(--c-destaque);
+}
+.interruptor.on i {
+  left: 32px;
+}
+.botao-c.icone {
+  width: 76px;
+  padding: 0;
+  justify-content: center;
+}
+.botao-c.icone svg {
+  width: 32px;
+  height: 32px;
+}
+.caixa-c .ph {
+  color: var(--c-suave);
+  opacity: 0.8;
+}
+.acoes-c {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 12px;
+}
+.chave {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.chave .valor {
+  flex: 1;
+  height: 76px;
+  border-radius: 12px;
+  border: 1px solid var(--c-borda-forte);
+  background: var(--c-campo);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.chave .rotulo {
+  width: 150px;
+  font-size: 28px;
+  color: var(--c-suave);
+}
+
+/* ---------- modal do app (mesmo desenho de Ajustes › Integrações) ---------- */
+#app {
+  background: rgba(10, 31, 59, 0.04);
+  align-items: center;
+  justify-content: center;
+}
+#app .fundo-app {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 35%,
+    rgba(10, 31, 59, 0.18),
+    rgba(10, 31, 59, 0.32)
+  );
+}
+.modal {
+  position: relative;
+  width: 1060px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid rgba(10, 31, 59, 0.08);
+  box-shadow: 0 40px 100px rgba(10, 31, 59, 0.25);
+  padding: 56px;
+  min-height: 560px;
+}
+.modal .topo {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 44px;
+  font-weight: 500;
+}
+.modal .topo .ladrilho {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  border: 1px solid rgba(10, 31, 59, 0.05);
+}
+.modal .topo .ladrilho svg,
+.modal .topo .ladrilho img {
+  width: 36px;
+  height: 36px;
+}
+.modal .fechar {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 36px;
+  height: 36px;
+  opacity: 0.7;
+}
+.modal .descricao {
+  margin: 18px 0 40px;
+  font-size: 29px;
+  line-height: 1.45;
+  color: #4f596b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.modal label {
+  display: block;
+  font-size: 29px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.modal .entrada {
+  height: 80px;
+  border-radius: 14px;
+  border: 1px solid rgba(10, 31, 59, 0.16);
+  display: flex;
+  align-items: center;
+  padding: 0 26px;
+  font-size: 30px;
+}
+.modal .entrada.foco {
+  border-color: #0a1f3b;
+  box-shadow: 0 0 0 5px rgba(10, 31, 59, 0.12);
+}
+.modal .entrada .ph {
+  color: #636e82;
+}
+.modal .entrada .pontos {
+  letter-spacing: 0.12em;
+  font-size: 32px;
+}
+.modal .rodape {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  margin-top: 48px;
+}
+/* botão do DS: pílula (rounded-full) */
+.botao {
+  height: 74px;
+  padding: 0 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 30px;
+  font-weight: 500;
+}
+.botao.navy.desligado {
+  background: #eef0f3;
+  color: #8a93a3;
+}
+.botao.navy {
+  background: #0a1f3b;
+  color: #fff;
+}
+.botao.contorno {
+  border: 1px solid rgba(10, 31, 59, 0.16);
+  color: #0a1f3b;
+  background: #fff;
+}
+.giro {
+  width: 34px;
+  height: 34px;
+}
+.sucesso {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+.sucesso svg {
+  width: 190px;
+  height: 190px;
+}
+.sucesso b {
+  font-size: 46px;
+  font-weight: 500;
+}
+.sucesso span {
+  font-size: 32px;
+  color: #4f596b;
+}
+
+/* ---------- fim ---------- */
+#fim {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 30px;
+  text-align: center;
+}
+#fim svg.glifo {
+  width: 92px;
+  height: 85px;
+}
+#fim h1 {
+  margin: 0;
+  font-size: 80px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+#fim p {
+  margin: 0;
+  font-size: 36px;
+  color: #4f596b;
+  max-width: 1300px;
+  line-height: 1.4;
+}
+
+/* ---------- legenda, cursor, ondinha ---------- */
+#legenda {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  display: none;
+  align-items: center;
+  gap: 20px;
+  max-width: 1700px;
+  padding: 20px 34px 20px 22px;
+  border-radius: 22px;
+  background: #0a1f3b;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: 0 14px 40px rgba(10, 31, 59, 0.28);
+  white-space: nowrap;
+}
+#legenda b {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0a1f3b;
+  font-size: 30px;
+  font-weight: 600;
+}
+#cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  display: none;
+  z-index: 50;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+#onda {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  border: 4px solid rgba(10, 31, 59, 0.85);
+  background: rgba(10, 31, 59, 0.14);
+  display: none;
+  z-index: 49;
+}

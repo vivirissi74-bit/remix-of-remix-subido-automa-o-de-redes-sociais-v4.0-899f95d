@@ -1,0 +1,3115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Primeiro uso</title>
+    <link rel="stylesheet" href="../../src/design-system/fonts/fonts.css" />
+    <link rel="stylesheet" href="../../src/design-system/tokens.css" />
+    <link rel="stylesheet" href="./estilo.css" />
+    <style>
+      /* legenda: frases mais longas, quebram em duas linhas; o rótulo da tela fica destacado */
+      #legenda {
+        white-space: normal;
+        width: max-content;
+        max-width: 1560px;
+        font-size: 38px;
+        z-index: 40;
+      }
+      #legenda .rot {
+        padding: 2px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.16);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .gs {
+        display: inline-block;
+        vertical-align: middle;
+      }
+      /* ---------- celular (V1, passo 1) ---------- */
+      #celular {
+        background: rgba(10, 31, 59, 0.04);
+      }
+      .fone {
+        position: absolute;
+        left: 50%;
+        top: 50px;
+        width: 448px;
+        height: 846px;
+        margin-left: -224px;
+        border-radius: 60px;
+        background: #0a1f3b;
+        padding: 16px;
+        box-sizing: border-box;
+        box-shadow: 0 30px 80px rgba(10, 31, 59, 0.22);
+      }
+      .tela-f {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 46px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .topo-f {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 66px 22px 16px;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .av {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d8c8b6, #8a6f5a);
+      }
+      .tres {
+        margin-left: auto;
+        display: flex;
+        gap: 5px;
+        padding: 12px 8px;
+      }
+      .tres i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #0a1f3b;
+      }
+      .slide {
+        position: relative;
+        box-sizing: border-box;
+        background: #1d2b44;
+        color: #f3ead9;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+      }
+      .slide .tag {
+        position: absolute;
+        top: 8%;
+        left: 9%;
+        font-size: 0.5em;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        opacity: 0.75;
+      }
+      .slide .faixa-s {
+        position: absolute;
+        right: 9%;
+        top: 8%;
+        width: 22%;
+        height: 0.18em;
+        background: #e6a96b;
+        border-radius: 1em;
+      }
+      .slide b {
+        font-size: 1em;
+        line-height: 1.12;
+        font-weight: 600;
+        margin: 0 9%;
+      }
+      .slide i {
+        display: block;
+        height: 0.22em;
+        border-radius: 1em;
+        background: rgba(243, 234, 217, 0.35);
+        margin: 0.35em 9% 0;
+      }
+      .slide i.curta {
+        width: 45%;
+        margin-bottom: 11%;
+      }
+      .slide-f {
+        width: 416px;
+        height: 416px;
+        font-size: 40px;
+      }
+      .pontos-f {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 0 8px;
+      }
+      .pontos-f i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d5d9e0;
+      }
+      .pontos-f i:first-child {
+        background: #3b82f6;
+      }
+      .acoes-f {
+        display: flex;
+        gap: 24px;
+        padding: 6px 22px;
+      }
+      .acoes-f svg {
+        width: 36px;
+        height: 36px;
+      }
+      .legenda-f {
+        padding: 10px 22px;
+      }
+      .legenda-f i {
+        display: block;
+        height: 14px;
+        border-radius: 7px;
+        background: #e6e9ee;
+        margin-top: 12px;
+      }
+      .sombra-f {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 31, 59, 0.35);
+      }
+      .folha {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        border-radius: 30px 30px 0 0;
+        padding: 18px 26px 54px;
+      }
+      .folha .alca {
+        width: 64px;
+        height: 6px;
+        border-radius: 3px;
+        background: #d5d9e0;
+        margin: 0 auto 22px;
+      }
+      .folha .op {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 26px;
+        padding: 18px 12px;
+        border-radius: 14px;
+      }
+      .folha .op svg {
+        width: 32px;
+        height: 32px;
+      }
+      .folha .op.marcada {
+        background: rgba(10, 31, 59, 0.06);
+      }
+      .folha .cinza {
+        height: 16px;
+        border-radius: 8px;
+        background: #e6e9ee;
+        margin: 26px 12px;
+      }
+      .toast-f {
+        position: absolute;
+        left: 50%;
+        top: 120px;
+        transform: translateX(-50%);
+        background: #0a1f3b;
+        color: #fff;
+        font-size: 22px;
+        padding: 14px 26px;
+        border-radius: 999px;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .toast-f svg {
+        width: 24px;
+        height: 24px;
+      }
+      /* ---------- moldura do app ---------- */
+      #app {
+        background: #f6f7f9;
+      }
+      #menu {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 330px;
+        box-sizing: border-box;
+        background: #fff;
+        border-right: 1px solid rgba(10, 31, 59, 0.08);
+        padding: 44px 24px;
+      }
+      #menu .marca {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 14px;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+      #menu .marca svg {
+        width: 36px;
+        height: 34px;
+        flex: none;
+      }
+      #menu .g {
+        font-size: 17px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #8a93a3;
+        margin: 24px 14px 8px;
+      }
+      #menu .i {
+        font-size: 24px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        color: #4f596b;
+      }
+      #menu .i.ativo {
+        background: rgba(10, 31, 59, 0.06);
+        color: #0a1f3b;
+        font-weight: 500;
+      }
+      #menu .i.sub {
+        padding-left: 40px;
+        font-size: 22px;
+      }
+      .pg {
+        position: absolute;
+        left: 440px;
+        top: 70px;
+        width: 1360px;
+        display: none;
+      }
+      .eyebrow {
+        font-size: 22px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #4f596b;
+      }
+      .pg h2 {
+        margin: 8px 0 6px;
+        font-size: 58px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .pg .desc {
+        margin: 0 0 32px;
+        font-size: 28px;
+        color: #4f596b;
+      }
+      .cabeca-pg {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      .caixa {
+        background: #fff;
+        border: 1px solid rgba(10, 31, 59, 0.1);
+        border-radius: 24px;
+        padding: 30px 36px;
+      }
+      .b {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        height: 64px;
+        padding: 0 28px;
+        border-radius: 14px;
+        font-size: 26px;
+        font-weight: 500;
+        white-space: nowrap;
+        box-sizing: border-box;
+      }
+      .b svg {
+        width: 28px;
+        height: 28px;
+        flex: none;
+      }
+      .b.contorno {
+        border: 1.5px solid rgba(10, 31, 59, 0.18);
+        background: #fff;
+      }
+      .b.texto {
+        padding: 0 18px;
+      }
+      .b.navy {
+        background: #0a1f3b;
+        color: #fff;
+      }
+      .b.desligado {
+        background: #eef0f3;
+        color: #8a93a3;
+      }
+      .ph {
+        color: #8a93a3;
+      }
+      .caret {
+        display: inline-block;
+        width: 3px;
+        height: 1.1em;
+        background: #0a1f3b;
+        vertical-align: -0.18em;
+        margin-left: 2px;
+      }
+      .olho {
+        font-size: 19px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #4f596b;
+      }
+      .ok-mini {
+        width: 30px;
+        height: 30px;
+        flex: none;
+      }
+      /* ---------- Criar ---------- */
+      .tema {
+        font-size: 34px;
+        line-height: 1.3;
+        min-height: 56px;
+        word-break: break-all;
+      }
+      .tema.comtexto {
+        word-break: normal;
+      }
+      .faixa {
+        margin-top: 18px;
+        border: 1px solid rgba(10, 31, 59, 0.12);
+        border-radius: 20px;
+        padding: 22px 26px;
+      }
+      .linha-ig {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        margin-top: 10px;
+      }
+      .linha-ig svg {
+        width: 30px;
+        height: 30px;
+      }
+      .linha-ig .mudo {
+        color: #4f596b;
+      }
+      .botoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .etapas {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 16px;
+        font-size: 25px;
+        color: #8a93a3;
+      }
+      .etapas span {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .etapas span.agora {
+        color: #0a1f3b;
+        font-weight: 500;
+      }
+      .etapas svg {
+        width: 28px;
+        height: 28px;
+      }
+      .nota {
+        margin-top: 12px;
+        font-size: 23px;
+        color: #4f596b;
+        line-height: 1.4;
+      }
+      .pronto-linha {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-top: 16px;
+        font-size: 26px;
+        line-height: 1.4;
+      }
+      .linha-modelo {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 22px;
+      }
+      .select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 460px;
+        height: 60px;
+        padding: 0 22px;
+        box-sizing: border-box;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        border-radius: 14px;
+        font-size: 25px;
+        background: #fff;
+      }
+      .select.escolhido {
+        border-color: #0a1f3b;
+        background: rgba(10, 31, 59, 0.03);
+      }
+      .select svg {
+        width: 24px;
+        height: 24px;
+      }
+      .rodape-c {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 24px;
+      }
+      /* saída: carrossel pronto */
+      .saida {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        margin-top: 14px;
+      }
+      .saida .rotulo {
+        font-size: 22px;
+        color: #4f596b;
+        margin-bottom: 14px;
+      }
+      .slide-m {
+        width: 236px;
+        height: 236px;
+        font-size: 24px;
+        border-radius: 14px;
+      }
+      .seta {
+        width: 44px;
+        height: 44px;
+        color: #8a93a3;
+      }
+      .novos {
+        display: flex;
+        gap: 18px;
+      }
+      /* ---------- Modelos ---------- */
+      .modelos {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+      }
+      .lista-m {
+        width: 380px;
+        flex: none;
+      }
+      .item-m {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 16px;
+        border-radius: 18px;
+        border: 1px solid #0a1f3b;
+        background: rgba(10, 31, 59, 0.03);
+        font-size: 26px;
+        font-weight: 500;
+      }
+      .item-m .slide {
+        width: 84px;
+        height: 84px;
+        font-size: 9px;
+        border-radius: 10px;
+        flex: none;
+      }
+      .item-m small {
+        display: block;
+        font-size: 21px;
+        font-weight: 400;
+        color: #4f596b;
+        margin-top: 4px;
+      }
+      .detalhe {
+        flex: 1;
+      }
+      .detalhe .cab {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .detalhe h3 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 500;
+      }
+      .detalhe .orig {
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 10px;
+        font-size: 23px;
+        color: #4f596b;
+      }
+      .detalhe .orig u {
+        color: #0a1f3b;
+        text-underline-offset: 5px;
+      }
+      .planta {
+        display: flex;
+        gap: 18px;
+        margin-top: 30px;
+      }
+      .planta .slide {
+        width: 200px;
+        height: 200px;
+        font-size: 20px;
+        border-radius: 12px;
+      }
+      .planta .slide .bloco {
+        height: 0.9em;
+        margin: 0.3em 9% 0;
+        border-radius: 0.2em;
+        background: rgba(243, 234, 217, 0.85);
+      }
+      /* ---------- Vídeos ---------- */
+      .vazio-v {
+        margin-top: 10px;
+        height: 520px;
+        border: 1.5px dashed rgba(10, 31, 59, 0.16);
+        border-radius: 26px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        text-align: center;
+      }
+      .vazio-v .poco {
+        width: 104px;
+        height: 104px;
+        border-radius: 26px;
+        background: rgba(10, 31, 59, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .vazio-v .poco svg {
+        width: 50px;
+        height: 50px;
+      }
+      .vazio-v b {
+        font-size: 36px;
+        font-weight: 500;
+      }
+      .vazio-v span {
+        font-size: 26px;
+        color: #4f596b;
+        max-width: 860px;
+        line-height: 1.4;
+      }
+      .pergunta {
+        font-size: 21px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: #4f596b;
+        margin: 6px 0 16px;
+      }
+      .opcoes {
+        display: flex;
+        gap: 18px;
+        margin-bottom: 40px;
+      }
+      .opcao {
+        flex: 1;
+        padding: 24px 28px;
+        border-radius: 20px;
+        border: 1.5px solid rgba(10, 31, 59, 0.12);
+        background: #fff;
+      }
+      .opcao b {
+        display: block;
+        font-size: 28px;
+        font-weight: 500;
+      }
+      .opcao span {
+        display: block;
+        margin-top: 8px;
+        font-size: 22px;
+        color: #4f596b;
+        line-height: 1.35;
+      }
+      .opcao.sel {
+        border-color: #0a1f3b;
+        background: rgba(10, 31, 59, 0.04);
+      }
+      /* formulário da cena (rola por dentro) */
+      .janela-form {
+        position: relative;
+        height: 640px;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(10, 31, 59, 0.1);
+        background: #fff;
+      }
+      .form-in {
+        padding: 32px 40px 40px;
+      }
+      .form-in h3 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 500;
+      }
+      .form-in .sub {
+        margin: 6px 0 10px;
+        font-size: 24px;
+        color: #4f596b;
+      }
+      .passo {
+        padding-top: 26px;
+        margin-top: 22px;
+        border-top: 1px solid rgba(10, 31, 59, 0.08);
+      }
+      .passo .tit {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 27px;
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+      .passo .tit em {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid #0a1f3b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        font-style: normal;
+        font-weight: 600;
+      }
+      .passo .tit small {
+        font-size: 22px;
+        font-weight: 400;
+        color: #8a93a3;
+      }
+      .painel-ref {
+        border: 1.5px solid rgba(10, 31, 59, 0.3);
+        border-radius: 18px;
+        padding: 20px 22px;
+      }
+      .painel-ref .cab {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 25px;
+        font-weight: 500;
+      }
+      .entrada-a {
+        margin: 14px 0;
+        height: 60px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        border-radius: 14px;
+        font-size: 24px;
+      }
+      .entrada-a.foco {
+        border-color: #0a1f3b;
+      }
+      .area-cena {
+        min-height: 120px;
+        padding: 18px 22px;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        border-radius: 16px;
+        font-size: 27px;
+        line-height: 1.35;
+      }
+      .area-cena.foco {
+        border-color: #0a1f3b;
+      }
+      .ferramentas {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .duas {
+        display: flex;
+        gap: 18px;
+      }
+      .duas .opcao {
+        padding: 20px 24px;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .stepper .q {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(10, 31, 59, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stepper .q svg {
+        width: 26px;
+        height: 26px;
+      }
+      .stepper .valor {
+        width: 130px;
+        height: 60px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stepper .valor i {
+        width: 64px;
+        height: 16px;
+        border-radius: 8px;
+        background: #e6e9ee;
+      }
+      /* linha do tempo */
+      #trilho {
+        position: relative;
+        height: 520px;
+        margin-top: 10px;
+      }
+      .card-c {
+        position: absolute;
+        top: 0;
+        width: 230px;
+      }
+      .thumb {
+        position: relative;
+        width: 230px;
+        height: 409px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(10, 31, 59, 0.1);
+      }
+      .thumb .sol {
+        position: absolute;
+        width: 46%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.55);
+        right: 12%;
+        top: 14%;
+      }
+      .thumb .chao {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34%;
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .thumb .obj {
+        position: absolute;
+        left: 22%;
+        bottom: 26%;
+        width: 34%;
+        height: 18%;
+        border-radius: 0 0 40% 40%;
+        background: rgba(255, 255, 255, 0.85);
+      }
+      .gerando {
+        position: absolute;
+        inset: 0;
+        background: #eef0f3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        font-size: 23px;
+        color: #4f596b;
+      }
+      .gerando svg {
+        width: 46px;
+        height: 46px;
+      }
+      .card-c .rot-c {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        font-size: 24px;
+        font-weight: 500;
+      }
+      .card-c .rot-c span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 20px;
+        font-weight: 400;
+        color: #4f596b;
+      }
+      .add-c {
+        position: absolute;
+        top: 0;
+        width: 230px;
+        height: 409px;
+        border-radius: 18px;
+        border: 1.5px dashed rgba(10, 31, 59, 0.22);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-size: 24px;
+        font-weight: 500;
+        background: #fff;
+      }
+      .add-c svg {
+        width: 36px;
+        height: 36px;
+      }
+      .pronto-v {
+        display: flex;
+        gap: 54px;
+        align-items: flex-start;
+      }
+      .player {
+        position: relative;
+        width: 340px;
+        height: 604px;
+        border-radius: 22px;
+        overflow: hidden;
+        flex: none;
+      }
+      .player .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 96px;
+        height: 96px;
+        margin: -48px 0 0 -48px;
+        border-radius: 50%;
+        background: rgba(10, 31, 59, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .player .play svg {
+        width: 40px;
+        height: 40px;
+        margin-left: 6px;
+      }
+      .lado-v .mini {
+        display: flex;
+        gap: 14px;
+        margin: 6px 0 40px;
+      }
+      .lado-v .mini .thumb {
+        width: 110px;
+        height: 196px;
+        border-radius: 12px;
+      }
+      .lado-v .t {
+        font-size: 24px;
+        color: #4f596b;
+        margin-bottom: 14px;
+      }
+      /* ---------- diálogo ---------- */
+      #veu {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 31, 59, 0.28);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      #dlg {
+        width: 900px;
+        border-radius: 26px;
+        background: #fff;
+        padding: 48px 52px 40px;
+        box-shadow: 0 40px 100px rgba(10, 31, 59, 0.25);
+      }
+      #dlg h3 {
+        margin: 0 0 18px;
+        font-size: 40px;
+        font-weight: 500;
+      }
+      #dlg p {
+        margin: 0;
+        font-size: 27px;
+        line-height: 1.45;
+        color: #4f596b;
+      }
+      #dlg .barras i {
+        display: block;
+        height: 18px;
+        border-radius: 9px;
+        background: #e6e9ee;
+        margin-top: 16px;
+      }
+      #dlg .rod {
+        display: flex;
+        justify-content: flex-end;
+        gap: 16px;
+        margin-top: 40px;
+      }
+      /* realce do botão citado sem clique */
+      .realce {
+        outline: 3px solid rgba(10, 31, 59, 0.85);
+        outline-offset: 5px;
+      }
+      /* ---------- editar-peca-claude (escala 1,6 do protótipo) ---------- */
+      #ep .caret{display:inline-block;width:2px;height:28px;background:#141413;margin-left:2px;vertical-align:middle}
+      .e-camera {
+        transform-origin: 0 0;
+      }
+      svg.e-ic {
+        width: 1em;
+        height: 1em;
+        flex: none;
+      }
+      .e-gs {
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      /* ---------- página da peça (protótipo aprovado, escala 1,6) ---------- */
+      #e-peca {
+        background: #f7f8fa;
+        overflow: hidden;
+      }
+      #e-cam-peca {
+        height: 100%;
+      }
+      .e-rolagem {
+        position: absolute;
+        left: 96px;
+        top: 46px;
+        width: 1728px;
+      }
+      .e-voltar {
+        font-size: 21px;
+        color: #4f596b;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin: 0 0 20px;
+      }
+      .e-eyebrow {
+        font-size: 18px;
+        letter-spacing: 0.14em;
+        color: #4f596b;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+      .e-topo {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 26px;
+        margin-bottom: 42px;
+      }
+      .e-topo h1 {
+        font-size: 48px;
+        font-weight: 500;
+        margin: 10px 0 10px;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+      .e-meta {
+        display: flex;
+        gap: 19px;
+        align-items: center;
+        font-size: 21px;
+        color: #4f596b;
+      }
+      .e-chip-st {
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        border-radius: 999px;
+        padding: 1px 16px;
+        font-size: 19px;
+        font-weight: 500;
+        color: #0a1f3b;
+        background: #fff;
+      }
+      .e-dir {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 16px;
+      }
+      .e-acoes-topo {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+      }
+      .e-bt {
+        border-radius: 999px;
+        height: 64px;
+        padding: 0 30px;
+        font-weight: 500;
+        font-size: 22px;
+        display: inline-flex;
+        gap: 12px;
+        align-items: center;
+        white-space: nowrap;
+        color: #0a1f3b;
+        box-sizing: border-box;
+      }
+      .e-bt svg.e-ic {
+        font-size: 26px;
+      }
+      .e-bt.e-navy {
+        background: linear-gradient(180deg, #0a1f3b, #02162a);
+        color: #fff;
+      }
+      .e-bt.e-out {
+        background: #fff;
+        border: 1.5px solid rgba(10, 31, 59, 0.3);
+      }
+      .e-bt.e-txt {
+        padding: 0 22px;
+      }
+      .e-bt.e-p {
+        height: 54px;
+        padding: 0 18px;
+        font-size: 21px;
+      }
+      .e-bt.e-p.e-txt {
+        padding: 0 8px;
+      }
+      .e-claude-l {
+        width: 26px;
+        height: 26px;
+        flex: none;
+      }
+      .e-faixa {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        font-size: 22px;
+        color: #4f596b;
+        border: 1.5px solid rgba(10, 31, 59, 0.08);
+        background: #fff;
+        border-radius: 999px;
+        padding: 6px 8px 6px 20px;
+        white-space: nowrap;
+      }
+      .e-faixa b {
+        font-weight: 500;
+        color: #0a1f3b;
+      }
+      .e-cod {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 19px;
+        height: 45px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        background: rgba(10, 31, 59, 0.04);
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        color: #0a1f3b;
+      }
+      .e-cod svg.e-ic {
+        font-size: 22px;
+      }
+      .e-aperta {
+        transform: scale(0.96);
+      }
+      .e-grade {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 600px;
+        gap: 51px;
+        align-items: start;
+      }
+      .e-lado {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+      .e-tile {
+        background: #fff;
+        border: 1.5px solid rgba(10, 31, 59, 0.08);
+        border-radius: 32px;
+        padding: 29px 32px;
+      }
+      .e-tile h2 {
+        font-size: 26px;
+        font-weight: 500;
+        margin: 0 0 4px;
+      }
+      .e-tile .e-sub {
+        font-size: 21px;
+        color: #4f596b;
+        margin: 0 0 19px;
+        line-height: 1.45;
+      }
+      .e-revisao ul {
+        margin: 0;
+        padding-left: 29px;
+      }
+      .e-revisao li {
+        font-size: 21px;
+        color: #344054;
+        margin: 6px 0;
+      }
+      .e-previa {
+        background: #fff;
+        border: 1.5px solid rgba(10, 31, 59, 0.08);
+        border-radius: 32px;
+        padding: 32px 38px;
+        position: relative;
+        overflow: hidden;
+      }
+      .e-previa .e-cab {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+      }
+      .e-selo-v {
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        border-radius: 999px;
+        padding: 3px 16px;
+        font-size: 19px;
+        font-weight: 500;
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        background: #fff;
+      }
+      .e-selo-v svg.e-ic,
+      .e-selo-v .e-claude-l {
+        width: 24px;
+        height: 24px;
+        font-size: 24px;
+      }
+      .e-slides {
+        display: flex;
+        gap: 22px;
+      }
+      .e-slide {
+        width: 340px;
+        height: 425px;
+        flex-shrink: 0;
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 22px;
+        color: #fff;
+        background-size: 160% 160%;
+        box-sizing: border-box;
+      }
+      .e-slide .e-num {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        color: #0a1f3b;
+        border-radius: 999px;
+        font-size: 19px;
+        font-weight: 500;
+        padding: 1px 13px;
+        z-index: 2;
+      }
+      .e-slide .e-mud {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: #0a1f3b;
+        color: #fff;
+        border-radius: 999px;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 13px;
+        z-index: 2;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .e-slide .e-mud svg.e-ic {
+        font-size: 20px;
+      }
+      .e-slide h3 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        position: relative;
+        color: inherit;
+      }
+      .e-slide p {
+        margin: 0;
+        font-size: 21px;
+        line-height: 1.35;
+        opacity: 0.95;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        position: relative;
+        color: inherit;
+      }
+      .e-slide.e-claro {
+        color: #0a1f3b;
+        background: #f1ede4;
+      }
+      .e-slide.e-claro h3,
+      .e-slide.e-claro p {
+        text-shadow: none;
+      }
+      .e-slide .e-progresso {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 10px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.3);
+        overflow: hidden;
+        z-index: 2;
+      }
+      .e-slide .e-progresso i {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        transform-origin: left;
+      }
+      /* "foto" do slide: céu, sol e chão, só para a troca de foto ser visível */
+      .e-slide .e-sol {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        right: 50px;
+        top: 70px;
+        background: rgba(255, 236, 200, 0.55);
+      }
+      .e-slide .e-morro {
+        position: absolute;
+        left: -40px;
+        right: -40px;
+        bottom: -80px;
+        height: 260px;
+        border-radius: 50% 50% 0 0;
+        background: rgba(0, 0, 0, 0.22);
+      }
+      .e-leg {
+        margin: 22px 0 0;
+        color: #344054;
+        font-size: 22px;
+      }
+      .e-leg b {
+        font-weight: 500;
+      }
+      .e-burst {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        border-radius: 22px;
+        padding: 16px 22px;
+        background: #fff;
+        margin-bottom: 22px;
+      }
+      .e-burst .e-ok {
+        width: 45px;
+        height: 45px;
+        border-radius: 999px;
+        background: #0a1f3b;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 26px;
+      }
+      .e-burst b {
+        font-weight: 500;
+        display: block;
+        font-size: 23px;
+      }
+      .e-burst span {
+        color: #4f596b;
+        font-size: 21px;
+      }
+      .e-vendo {
+        margin: 0 0 19px;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        border-radius: 22px;
+        background: rgba(10, 31, 59, 0.06);
+        padding: 19px 22px;
+      }
+      .e-vendo p {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.45;
+        color: #344054;
+      }
+      .e-vendo .e-acoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 16px;
+      }
+      .e-vendo .e-nota-c {
+        margin-top: 13px;
+        font-size: 21px;
+        color: #4f596b;
+      }
+      .e-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .e-v {
+        border: 1.5px solid rgba(10, 31, 59, 0.08);
+        border-radius: 22px;
+        padding: 16px 19px;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        background: #fff;
+      }
+      .e-v.e-vendo-esta {
+        border-color: rgba(10, 31, 59, 0.3);
+      }
+      .e-v.e-em-uso {
+        border-color: #0a1f3b;
+        background: rgba(10, 31, 59, 0.06);
+      }
+      .e-v .e-icv {
+        width: 45px;
+        height: 45px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(10, 31, 59, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: #fff;
+        font-size: 24px;
+      }
+      .e-v .e-icv .e-claude-l {
+        width: 24px;
+        height: 24px;
+      }
+      .e-v .e-corpo {
+        flex: 1;
+        min-width: 0;
+      }
+      .e-v .e-t {
+        font-size: 22px;
+        font-weight: 500;
+        display: flex;
+        gap: 13px;
+        align-items: center;
+      }
+      .e-v .e-d {
+        font-size: 21px;
+        color: #4f596b;
+        display: block;
+        line-height: 1.4;
+      }
+      .e-tag {
+        font-size: 17px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 1.5px solid #0a1f3b;
+        border-radius: 999px;
+        padding: 0 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .e-tag.e-leve {
+        border-color: rgba(10, 31, 59, 0.3);
+        color: #4f596b;
+      }
+      .e-desf {
+        margin-top: 16px;
+      }
+      .e-dica {
+        margin: 10px 0 0;
+        font-size: 21px;
+        color: #4f596b;
+      }
+
+      /* ---------- claude.e-ai (conversa simplificada, em português) ---------- */
+      .e-ch {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #faf9f5;
+        color: #141413;
+        font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+        overflow: hidden;
+      }
+      .e-ch .e-camera {
+        height: 100%;
+        position: relative;
+      }
+      .e-serifa {
+        font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
+      }
+      .e-ch-novo {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 44px;
+      }
+      .e-ch-novo h2 {
+        margin: 0;
+        color: inherit;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 58px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+      }
+      .e-ch-novo h2 svg {
+        width: 58px;
+        height: 58px;
+      }
+      .e-entrada-c {
+        width: 1120px;
+        border-radius: 26px;
+        border: 1.5px solid #e3e0d6;
+        background: #fff;
+        box-shadow: 0 6px 24px rgba(20, 20, 19, 0.06);
+        padding: 24px 26px 18px 30px;
+        box-sizing: border-box;
+      }
+      .e-entrada-c.e-foco {
+        border-color: #cfcabb;
+      }
+      .e-entrada-c .e-txt-c {
+        font-size: 29px;
+        line-height: 1.4;
+        min-height: 82px;
+      }
+      .e-entrada-c .e-ph {
+        color: #8d8b84;
+      }
+      .e-entrada-c .e-pe {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .e-entrada-c .e-mais {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        border: 1.5px solid #e3e0d6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #5e5d59;
+        font-size: 28px;
+      }
+      .e-enviar {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: #c6613f;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+      }
+      .e-enviar.e-apagado {
+        background: #e8c5b7;
+      }
+      .e-ch-conversa {
+        position: absolute;
+        inset: 0;
+        display: none;
+      }
+      .e-ch-conversa .e-msgs {
+        position: absolute;
+        left: 50%;
+        top: 30px;
+        width: 1120px;
+        margin-left: -560px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .e-ch-conversa .e-entrada-c {
+        position: absolute;
+        left: 50%;
+        bottom: 34px;
+        margin-left: -560px;
+      }
+      .e-ch-conversa .e-entrada-c {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 18px;
+      }
+      .e-ch-conversa .e-entrada-c .e-txt-c {
+        min-height: 0;
+        flex: 1;
+      }
+      .e-bolha {
+        align-self: flex-end;
+        max-width: 880px;
+        background: #f0eee6;
+        border-radius: 22px;
+        padding: 20px 28px;
+        font-size: 28px;
+        line-height: 1.45;
+      }
+      .e-resp {
+        font-size: 29px;
+        line-height: 1.5;
+      }
+      .e-ferr {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: 1.5px solid #e8e6dc;
+        border-radius: 16px;
+        background: #fff;
+        padding: 14px 22px;
+        font-size: 25px;
+        width: max-content;
+        min-width: 620px;
+        box-sizing: border-box;
+      }
+      .e-ferr .e-ic-c {
+        width: 32px;
+        height: 32px;
+        color: #5e5d59;
+      }
+      .e-ferr .e-con {
+        color: #73726c;
+      }
+      .e-ferr code {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 24px;
+        background: #f3f1ea;
+        border-radius: 8px;
+        padding: 2px 10px;
+      }
+      .e-ferr .e-est {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #73726c;
+        font-size: 23px;
+      }
+      .e-ferr .e-est svg {
+        width: 30px;
+        height: 30px;
+      }
+      .e-marca-c {
+        width: 44px;
+        height: 44px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <section id="gancho" class="cena">
+      <div class="ladrilho">
+        <svg viewBox="0 0 267.5 247">
+          <path
+            fill="#0a1f3b"
+            d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+          />
+        </svg>
+      </div>
+      <div class="sobrancelha" data-texto="sobrancelha"></div>
+      <h1 data-texto="tituloGancho"></h1>
+      <p data-texto="linhaGancho"></p>
+    </section>
+
+    <!-- V1 · passo 1: o post no celular -->
+    <section id="celular" class="cena">
+      <div class="fone">
+        <div class="tela-f">
+          <div class="topo-f">
+            <span class="av"></span><span data-texto="post.perfil"></span>
+            <span class="tres" id="tres"><i></i><i></i><i></i></span>
+          </div>
+          <div class="slide slide-f">
+            <span class="faixa-s"></span>
+            <b data-texto="post.slide"></b><i></i><i class="curta"></i>
+          </div>
+          <div class="pontos-f"><i></i><i></i><i></i><i></i></div>
+          <div class="acoes-f">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="1.8">
+              <path
+                d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="1.8">
+              <path d="M20 12a8 8 0 1 1-3.3-6.5L20 4l-1 4a8 8 0 0 1 1 4z" stroke-linejoin="round" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="1.8">
+              <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="legenda-f"><i style="width: 80%"></i><i style="width: 55%"></i></div>
+          <div class="sombra-f" id="sombra-f"></div>
+          <div class="folha" id="folha">
+            <div class="alca"></div>
+            <div class="cinza" style="width: 60%"></div>
+            <div class="op" id="op-copiar">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#0a1f3b"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+                <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+              </svg>
+              <span data-texto="post.copiar"></span>
+            </div>
+            <div class="cinza" style="width: 48%"></div>
+            <div class="cinza" style="width: 66%"></div>
+          </div>
+          <div class="toast-f" id="toast-f">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+            ><span data-texto="post.copiado"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" class="cena">
+      <aside id="menu"></aside>
+
+      <!-- V1 · Criar -->
+      <div class="pg" id="pg-criar">
+        <div class="eyebrow">Produção</div>
+        <h2>Criar conteúdo</h2>
+        <p class="desc">Diga o tema, escolha o formato e gere.</p>
+        <div class="caixa" id="caixa-criar">
+          <div class="tema" id="tema"></div>
+          <div class="faixa" id="faixa">
+            <div class="olho">Link de referência</div>
+            <div class="linha-ig">
+              <span id="ig1"></span><b style="font-weight: 500">Instagram</b
+              ><span class="mudo">· @<span data-texto="post.perfil"></span></span>
+            </div>
+            <div id="faixa-inicial" class="botoes">
+              <span class="b contorno" id="b-modelo"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18M9 21V9" /></svg
+                >Criar um modelo a partir deste link</span
+              >
+              <span class="b texto" id="b-assunto">Usar só como assunto</span>
+            </div>
+            <div id="faixa-lendo">
+              <div class="etapas" id="etapas"></div>
+              <div class="nota">
+                Leva de 1 a 3 minutos, conforme o número de slides. Você pode sair desta tela: o
+                modelo aparece em Biblioteca › Modelos quando terminar.
+              </div>
+            </div>
+            <div id="faixa-pronta">
+              <div class="pronto-linha">
+                <span id="ok-modelo"></span>
+                <span
+                  ><b style="font-weight: 500">Modelo pronto: Meu modelo.</b> Próximo: escolha-o em
+                  Modelo, logo abaixo, e escreva o tema no lugar do link.</span
+                >
+              </div>
+              <div class="botoes">
+                <span class="b contorno" id="b-ver"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="1.8">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18M9 21V9" /></svg
+                  >Ver em Biblioteca › Modelos</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="linha-modelo">
+            <span class="olho">Modelo</span>
+            <span class="select" id="sel-modelo"
+              ><span id="sel-texto"></span
+              ><svg viewBox="0 0 24 24" fill="none" stroke="#4f596b" stroke-width="2">
+                <path d="M6 9l6 6 6-6" /></svg
+            ></span>
+          </div>
+          <div class="rodape-c">
+            <span class="b navy" id="btn-gerar"
+              ><span id="gerar-giro"></span><span id="gerar-texto">Gerar</span
+              ><svg
+                id="gerar-seta"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></span>
+          </div>
+        </div>
+        <div id="saida">
+          <div class="saida">
+            <div>
+              <div class="rotulo">Modelo</div>
+              <div class="slide slide-m">
+                <span class="faixa-s"></span><span class="tag" data-texto="post.perfil"></span>
+                <b data-texto="post.slide"></b><i></i><i class="curta"></i>
+              </div>
+            </div>
+            <svg
+              class="seta"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+            <div>
+              <div class="rotulo">A sua peça</div>
+              <div class="novos" id="novos"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V1 · Biblioteca › Modelos -->
+      <div class="pg" id="pg-modelos">
+        <div class="eyebrow">Produção</div>
+        <h2>Modelos</h2>
+        <p class="desc">Formatos que você salvou para repetir nas próximas peças.</p>
+        <div class="modelos">
+          <div class="lista-m">
+            <div class="item-m">
+              <div class="slide">
+                <span class="faixa-s"></span><b>&nbsp;</b><i></i><i class="curta"></i>
+              </div>
+              <div>Meu modelo<small>Pronto</small></div>
+            </div>
+          </div>
+          <div class="caixa detalhe">
+            <div class="cab">
+              <div>
+                <h3>Meu modelo</h3>
+                <div class="orig">
+                  <span>Instagram · @<span data-texto="post.perfil"></span></span
+                  ><u>Abrir o post original</u>
+                </div>
+              </div>
+              <span class="b navy" id="b-criar-com"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <path d="M15 4V2M15 10V8M11 6h2M17 6h2M4 20L14 10" /></svg
+                >Criar com este modelo</span
+              >
+            </div>
+            <div class="planta" id="planta"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 · Vídeos -->
+      <div class="pg" id="pg-videos">
+        <div class="cabeca-pg">
+          <div>
+            <div class="eyebrow">Produção</div>
+            <h2>Vídeos</h2>
+            <p class="desc" style="max-width: 900px">
+              Acompanhe, aprove e publique seus vídeos curtos. Para começar um, clique em “Gerar
+              novo vídeo”.
+            </p>
+          </div>
+          <span class="b navy" id="b-novo" style="margin-bottom: 32px"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14" /></svg
+            >Gerar novo vídeo</span
+          >
+        </div>
+        <div class="vazio-v">
+          <span class="poco"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="1.6">
+              <rect x="3" y="8" width="18" height="13" rx="2" />
+              <path d="M3 8l2.5-5 4 1-2.5 5M10 4l4 1-2.5 5M15 5l4 1-1.5 3" /></svg
+          ></span>
+          <b>Nenhum vídeo ainda</b>
+          <span
+            >Clique em “Gerar novo vídeo” e conte a sua ideia. O vídeo aparece aqui enquanto é
+            produzido.</span
+          >
+        </div>
+      </div>
+
+      <!-- V2 · Novo vídeo -->
+      <div class="pg" id="pg-novo">
+        <div class="eyebrow">Produção</div>
+        <h2>Novo vídeo</h2>
+        <div style="height: 26px"></div>
+        <div class="pergunta">O que você tem?</div>
+        <div class="opcoes">
+          <div class="opcao" id="ch-ideia">
+            <b>Só a ideia</b><span>Um tema, um número, uma mensagem.</span>
+          </div>
+          <div class="opcao">
+            <b>Minha foto</b><span>Um apresentador cadastrado com foto.</span>
+          </div>
+          <div class="opcao"><b>Um vídeo meu</b><span>&nbsp;</span></div>
+        </div>
+        <div id="quer">
+          <div class="pergunta">O que você quer?</div>
+          <div class="opcoes">
+            <div class="opcao" id="rt-cenas">
+              <b>Vídeo de cenas</b><span>Uma cena de cada vez, com ou sem narração.</span>
+            </div>
+            <div class="opcao">
+              <b>Só a ideia, vídeo pronto</b
+              ><span>Descreva o vídeo; o HeyGen escreve, monta e aplica a sua marca.</span>
+            </div>
+          </div>
+          <div class="rodape-c" style="margin-top: 0">
+            <span class="b navy" id="b-continuar">Continuar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 · a primeira cena -->
+      <div class="pg" id="pg-cena">
+        <div class="eyebrow">Produção</div>
+        <h2>Vídeo de cenas</h2>
+        <div style="height: 26px"></div>
+        <div class="janela-form">
+          <div class="form-in" id="form-in">
+            <h3>Comece pela primeira cena</h3>
+            <p class="sub">Mude o que quiser: vale o que estiver escrito aqui.</p>
+            <div class="passo">
+              <div class="tit">
+                <em>1</em>Referência <small>opcional, vale para o vídeo inteiro</small>
+              </div>
+              <span class="b contorno" id="b-ref"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="1.8">
+                  <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+                  <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg
+                >Pôr uma referência</span
+              >
+              <div class="painel-ref" id="painel-ref">
+                <div class="cab">
+                  <span>Referência de estilo</span
+                  ><span class="b texto" style="height: 48px; font-size: 23px">Fechar</span>
+                </div>
+                <div class="entrada-a" id="ref-campo"><span id="ref-valor"></span></div>
+                <span class="b contorno" id="b-ler"
+                  ><span id="ler-giro"></span><span id="ler-texto"></span
+                ></span>
+              </div>
+            </div>
+            <div class="passo" id="passo-2">
+              <div class="tit"><em>2</em>O que a cena conta</div>
+              <div class="area-cena" id="cena-txt"></div>
+              <div class="ferramentas">
+                <span class="b contorno" id="b-escrever"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#0a1f3b"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  >
+                    <path d="M15 4V2M15 10V8M11 6h2M17 6h2M4 20L14 10" /></svg
+                  >Escrever a cena</span
+                >
+              </div>
+            </div>
+            <div class="passo" id="passo-3">
+              <div class="tit"><em>3</em>Narração</div>
+              <div class="duas">
+                <div class="opcao" id="op-com">
+                  <b>Com narração</b><span>Uma voz fala por cima da cena.</span>
+                </div>
+                <div class="opcao" id="op-sem">
+                  <b>Sem narração</b><span>Só imagem, sem voz e sem o som do modelo.</span>
+                </div>
+              </div>
+            </div>
+            <div class="passo" id="passo-4">
+              <div class="tit"><em>4</em>Duração da cena</div>
+              <div class="stepper">
+                <span class="q"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="2">
+                    <path d="M5 12h14" /></svg
+                ></span>
+                <span class="valor" id="dur"><i></i></span>
+                <span class="q" id="mais"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="2">
+                    <path d="M12 5v14M5 12h14" /></svg
+                ></span>
+              </div>
+            </div>
+            <div class="rodape-c" id="rodape-cena">
+              <span class="b navy" id="b-gerar-cena">Gerar cena 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 · linha do tempo -->
+      <div class="pg" id="pg-linha">
+        <div class="eyebrow">Produção</div>
+        <h2>Vídeo de cenas</h2>
+        <div style="height: 26px"></div>
+        <div id="trilho"></div>
+      </div>
+
+      <!-- V2 · vídeo pronto -->
+      <div class="pg" id="pg-pronto">
+        <div class="eyebrow">Produção</div>
+        <h2>Vídeo de cenas</h2>
+        <div style="height: 26px"></div>
+        <div class="pronto-v">
+          <div class="player" id="player">
+            <div class="play">
+              <svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z" /></svg>
+            </div>
+          </div>
+          <div class="lado-v">
+            <div class="t">Cenas</div>
+            <div class="mini" id="mini"></div>
+            <div class="botoes">
+              <span class="b contorno" id="b-baixar"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#0a1f3b"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg
+                >Baixar</span
+              >
+              <span class="b navy" id="b-publicar">Publicar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="veu">
+        <div id="dlg">
+          <h3 id="dlg-t"></h3>
+          <div id="dlg-d"></div>
+          <div class="rod">
+            <span class="b contorno">Cancelar</span>
+            <span class="b navy" id="dlg-ok"
+              ><span id="dlg-giro"></span><span id="dlg-ok-t"></span
+            ></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="ep">
+    <!-- editar-peca-claude: a peça (docs/prototipos/editar-peca-claude.html) -->
+    <section id="e-peca" class="cena">
+      <div class="e-camera" id="e-cam-peca">
+        <div class="e-rolagem" id="e-rolagem">
+          <div class="e-voltar"><span data-icone="voltar"></span><span data-texto="peca.voltar"></span></div>
+          <header class="e-topo">
+            <div>
+              <div class="e-eyebrow" data-texto="peca.eyebrow"></div>
+              <h1 data-texto="peca.titulo"></h1>
+              <div class="e-meta" id="e-meta"></div>
+            </div>
+            <div class="e-dir">
+              <div class="e-acoes-topo">
+                <span class="e-bt e-txt" data-texto="peca.ajustar"></span>
+                <span class="e-bt e-navy"><span data-icone="check"></span><span data-texto="peca.aprovar"></span></span>
+                <span class="e-bt e-out"
+                  ><span data-icone="baixar"></span><span data-texto="peca.exportar"></span
+                ></span>
+              </div>
+              <div class="e-faixa" id="e-faixa">
+                <span data-logo-l></span>
+                <span
+                  ><span data-texto="peca.faixaAntes"></span> <b data-texto="peca.faixaForte"></b>
+                  <span data-texto="peca.faixaDepois"></span
+                ></span>
+                <span class="e-cod" id="e-cod"></span>
+              </div>
+            </div>
+          </header>
+          <div class="e-grade">
+            <div>
+              <section class="e-previa" id="e-previa"></section>
+            </div>
+            <aside class="e-lado">
+              <section class="e-tile" id="e-versoes"></section>
+              <section class="e-tile e-revisao">
+                <h2 style="margin-bottom: 13px" data-texto="peca.revisao"></h2>
+                <ul id="e-revisao"></ul>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- claude.ai: conversa nova -->
+    <div id="navegador">
+      <div class="barra">
+        <div class="bolinhas"><i></i><i></i><i></i></div>
+        <div class="endereco">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4f596b" stroke-width="2">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          <span data-texto="claude.url"></span>
+        </div>
+      </div>
+      <div class="e-ch">
+        <div class="e-camera" id="e-cam-claude">
+          <div class="e-ch-novo" id="e-ch-novo">
+            <h2 class="e-serifa"><span data-logo-svg></span><span data-texto="claude.saudacao"></span></h2>
+            <div class="e-entrada-c" id="e-campo-c">
+              <div class="e-txt-c" id="e-txt-c"></div>
+              <div class="e-pe">
+                <span class="e-mais"><span data-icone="mais"></span></span>
+                <span class="e-enviar" id="e-btn-enviar"><span data-icone="cima"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="e-ch-conversa" id="e-ch-conversa">
+            <div class="e-msgs">
+              <div class="e-bolha" data-texto="claude.pedido"></div>
+              <div id="e-resp" style="display: flex; flex-direction: column; gap: 18px">
+                <div class="e-ferr" id="e-ferr1"></div>
+                <div class="e-resp e-serifa" id="e-resp1"></div>
+                <div class="e-ferr" id="e-ferr2"></div>
+                <div class="e-resp e-serifa" id="e-resp2"></div>
+                <div id="e-marca-c"></div>
+              </div>
+            </div>
+            <div class="e-entrada-c">
+              <span class="e-mais"><span data-icone="mais"></span></span>
+              <div class="e-txt-c"><span class="e-ph" data-texto="claude.placeholder"></span></div>
+              <span class="e-enviar e-apagado"><span data-icone="cima"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <section id="fim" class="cena">
+      <svg viewBox="0 0 24 24" fill="none" style="width: 190px; height: 190px">
+        <circle cx="12" cy="12" r="10.25" stroke="rgba(10,31,59,0.1)" stroke-width="1.5" />
+        <circle
+          id="anel-fim"
+          cx="12"
+          cy="12"
+          r="10.25"
+          stroke="#12703f"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-dasharray="64.5"
+          transform="rotate(-90 12 12)"
+        />
+        <path
+          fill="#0a1f3b"
+          transform="translate(7.1 7.45) scale(0.0366)"
+          d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+        />
+        <g id="selo-fim" style="transform-origin: 19px 19px; transform-box: view-box">
+          <circle cx="19" cy="19" r="4.6" fill="#12703f" stroke="#fff" stroke-width="1.2" />
+          <path
+            d="M16.9 19.1l1.5 1.5 2.8-3.1"
+            stroke="#fff"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </g>
+      </svg>
+      <h1 data-texto="tituloFim"></h1>
+      <p data-texto="linhaFim"></p>
+    </section>
+
+    <div id="legenda"><b id="legenda-n"></b><span id="legenda-t"></span></div>
+    <div id="onda"></div>
+    <svg id="cursor" viewBox="0 0 24 24">
+      <path
+        d="M4 2l16 9.5-7 1.5-3.5 7z"
+        fill="#111"
+        stroke="#fff"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <script>
+      // editar-peca-claude: a peça e o claude.ai, num escopo próprio (classes e ids com e-)
+      (() => {
+
+      // __seek(t) desenha o instante t (o renderizador anda do quadro 0 ao fim).
+      const $ = (s) => document.querySelector(s);
+      const curvas = {
+        lin: (x) => x,
+        out: (x) => 1 - Math.pow(1 - x, 3),
+        inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+        mola: (x) => {
+          const c1 = 1.70158,
+            c3 = c1 + 1;
+          return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        },
+      };
+      const p = (t, a, b, c = "out") => (t <= a ? 0 : t >= b ? 1 : curvas[c]((t - a) / (b - a)));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const pega = (o, c) => c.split(".").reduce((x, k) => (x ? x[k] : undefined), o);
+      const mostra = (s, sim, modo = "flex") => ($(s).style.display = sim ? modo : "none");
+      const GLIFO =
+        "M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z";
+      // ícones de traço (os mesmos desenhos do Tabler usado no app)
+      const ICONES = {
+        voltar: '<path d="M5 12h14M5 12l6 6M5 12l6-6"/>',
+        check: '<path d="M5 12l5 5L20 7"/>',
+        baixar: '<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>',
+        copiar:
+          '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+        movie:
+          '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 8h4M4 16h4M4 12h16M16 8h4M16 16h4"/>',
+        file: '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>',
+        desfazer: '<path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/>',
+        mais: '<path d="M12 5v14M5 12h14"/>',
+        cima: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+        conectores:
+          '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      };
+      const icone = (n, cls = "e-ic") =>
+        `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONES[n]}</svg>`;
+      const svgLogo = (l, cls = "") =>
+        `<svg ${cls ? `class="${cls}"` : ""} viewBox="${l.viewBox}"><path d="${l.d}" fill="${l.color}"/></svg>`;
+      const legendaHtml = (s) =>
+        s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/\[([^\]]+)\]/g, '<span class="e-rot">$1</span>');
+      let D, E;
+      let posV1 = null;
+
+      const montar = (dados, eventos) => {
+        D = dados;
+        E = eventos;
+        const raiz = document.querySelector("#ep");
+        raiz
+          .querySelectorAll("[data-texto]")
+          .forEach((el) => (el.textContent = pega(D, el.dataset.texto) ?? ""));
+        raiz
+          .querySelectorAll("[data-icone]")
+          .forEach((el) => (el.outerHTML = icone(el.dataset.icone)));
+        raiz.querySelectorAll("[data-logo]").forEach((el) => (el.innerHTML = svgLogo(D.logo)));
+        raiz
+          .querySelectorAll("[data-logo-svg]")
+          .forEach((el) => (el.outerHTML = svgLogo(D.logo)));
+        raiz
+          .querySelectorAll("[data-logo-l]")
+          .forEach((el) => (el.outerHTML = svgLogo(D.logo, "e-claude-l")));
+        $("#e-meta").innerHTML =
+          `<span class="e-chip-st">${D.peca.status}</span>` +
+          D.peca.meta.map((m) => `<span>${m}</span>`).join("");
+        $("#e-revisao").innerHTML = D.peca.revisaoItens.map((i) => `<li>${i}</li>`).join("");
+      };
+
+      // ---- câmera: aproxima a área do clique e volta antes de cada corte
+      const CAMERAS = {
+        "#e-cam-peca": [
+          [3.0, 8.2, "#e-faixa", 1.07],
+          [30.4, 36.4, "#e-caixa-vendo", 1.08],
+        ],
+        "#e-cam-claude": [
+          [9.1, 13.95, "#e-campo-c", 1.1],
+          [15.2, 21.9, "#e-resp", 1.04],
+        ],
+      };
+      function camera(id, t) {
+        const cam = $(id);
+        cam.style.transform = "none";
+        const seg = CAMERAS[id].find(([a, z]) => t >= a && t < z);
+        if (!seg) return;
+        const [a, z, alvo, escala] = seg;
+        const el = $(alvo);
+        if (!el) return;
+        const rc = cam.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        if (!r.width) return;
+        const k = p(t, a, a + 0.5, "inOut") * (1 - p(t, z - 0.5, z, "inOut"));
+        const s = 1 + (escala - 1) * k;
+        cam.style.transformOrigin = `${r.left + r.width / 2 - rc.left}px ${r.top + r.height / 2 - rc.top}px`;
+        cam.style.transform = `scale(${s})`;
+      }
+
+      // ---- cursor: alvo escondido vale o último lugar em que estava
+      const ultimoLugar = {};
+      function centro(sel) {
+        if (typeof sel === "function") return sel();
+        if (typeof sel !== "string") return sel;
+        const el = $(sel);
+        const r = el ? el.getBoundingClientRect() : null;
+        if (r && r.width > 0)
+          ultimoLugar[sel] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        return ultimoLugar[sel] ?? null;
+      }
+      const BLOCOS = [
+        {
+          ini: 3.0,
+          fim: 8.4,
+          de: { x: 1250, y: 760 },
+          mov: [
+            [3.9, 4.9, "#e-cod"],
+            [6.6, 7.6, { x: 1640, y: 560 }],
+          ],
+        },
+        {
+          ini: 8.6,
+          fim: 22.2,
+          de: { x: 1300, y: 820 },
+          mov: [
+            [8.6, 8.95, "#e-campo-c"],
+            [13.0, 13.65, "#e-btn-enviar"],
+            [14.4, 15.3, { x: 1680, y: 840 }],
+          ],
+        },
+        {
+          ini: 28.4,
+          fim: 36.6,
+          de: { x: 1250, y: 860 },
+          mov: [
+            // a Versão 1 desce quando a caixa "vendo" abre: o cursor fica onde clicou
+            [28.9, 29.8, () => posV1],
+            [31.4, 32.4, "#e-btn-usar"],
+          ],
+        },
+      ];
+      function posCursor(t) {
+        for (const b of BLOCOS) {
+          if (t < b.ini || t >= b.fim) continue;
+          let pos = centro(b.de);
+          for (const [a, z, alvo] of b.mov) {
+            const fimPos = centro(alvo) ?? pos;
+            if (t >= z) pos = fimPos;
+            else if (t > a) {
+              const k = curvas.inOut((t - a) / (z - a));
+              pos = { x: lerp(pos.x, fimPos.x, k), y: lerp(pos.y, fimPos.y, k) };
+              break;
+            } else break;
+          }
+          return pos;
+        }
+        return null;
+      }
+      const entra = (el, t, a, sai) => {
+        const k = p(t, a, a + 0.45, "out");
+        const s = sai ? p(t, sai - 0.3, sai, "inOut") : 0;
+        el.style.opacity = k * (1 - s);
+        el.style.transform = `translateY(${lerp(30, 0, k) - s * 20}px)`;
+      };
+      const surge = (el, t, a) => {
+        const k = p(t, a, a + 0.4, "out");
+        el.style.display = t >= a ? "" : "none";
+        el.style.opacity = k;
+        el.style.transform = `translateY(${lerp(14, 0, k)}px)`;
+      };
+      const aperta = (sel, t, c) => $(sel)?.classList.toggle("e-aperta", t >= c && t < c + 0.15);
+      const digitado = (texto, t, a, z) =>
+        texto.slice(0, Math.round(texto.length * p(t, a, z, "lin")));
+      const caret = '<span class="caret"></span>';
+      // spinner neutro do claude.ai
+      const rodando = (t) =>
+        `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e3e0d6" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#73726c" stroke-width="2.4" stroke-linecap="round" transform="rotate(${(t * 420) % 360} 12 12)"/></svg>`;
+
+      // ---- a peça: prévia e versões no instante t
+      function slidesHtml(versao, t, t0) {
+        return D.slides
+          .map((s, i) => {
+            const nova = versao >= 2;
+            const v3 = versao === 3;
+            const anim = v3 && i === 0;
+            const mudou = v3 && i === 1;
+            const bg = s.claro ? "" : (v3 && s.bgNovo) || s.bg;
+            const h = nova && s.hNovo ? s.hNovo : s.h;
+            const pp = nova && s.pNovo ? s.pNovo : s.p;
+            let estilo = bg ? `background-image:${bg};` : "";
+            let txt = "";
+            let barra = "";
+            if (anim) {
+              // "vídeo" do slide: fundo andando e o texto entrando, em ciclo de 3 s
+              const c = ((t - t0) % 6) / 6;
+              const vai = c < 0.5 ? c * 2 : 2 - c * 2;
+              estilo += `background-position:${vai * 100}% ${vai * 100}%;`;
+              const f = ((t - t0) % 3) / 3;
+              const o = f < 0.25 ? f / 0.25 : f > 0.85 ? 1 - (f - 0.85) / 0.15 : 1;
+              txt = `opacity:${o};transform:translateY(${f < 0.25 ? 12 * (1 - f / 0.25) : 0}px)`;
+              barra = `<span class="e-progresso"><i style="transform:scaleX(${f})"></i></span>`;
+            }
+            const foto = !s.claro ? '<span class="e-sol"></span><span class="e-morro"></span>' : "";
+            const selo = anim
+              ? `<span class="e-mud">${icone("movie")} ${D.peca.video}</span>`
+              : mudou
+                ? `<span class="e-mud">${D.peca.mudou}</span>`
+                : "";
+            return `<div class="e-slide ${s.claro ? "e-claro" : ""}" style="${estilo}">${foto}<span class="e-num">${i + 1}</span>${selo}<h3 style="${txt}">${h}</h3><p style="${txt}">${pp}</p>${barra}</div>`;
+          })
+          .join("");
+      }
+      const icV = (n) => {
+        const v = D.versoes.find((x) => x.n === n);
+        return v.icone === "claude" ? svgLogo(D.logo, "e-claude-l") : icone(v.icone);
+      };
+      function desenhaPeca(t, cena) {
+        // cena A: versões 1 e 2 (a 2 em uso); cena C: chegou a 3; depois do clique, vendo a 1
+        const emUso = cena === "A" ? 2 : 3;
+        const vendo = cena === "C" && t >= 30.05 ? 1 : emUso;
+        const vNaTela = D.versoes.find((x) => x.n === vendo);
+        const burst =
+          cena === "C" && vendo === emUso
+            ? `<div class="e-burst" style="opacity:${p(t, 22.75, 23.05)};transform:scale(${lerp(0.94, 1, p(t, 22.75, 23.2, "mola"))})"><span class="e-ok" style="transform:scale(${p(t, 22.8, 23.25, "mola")})">${icone("check")}</span><div><b>${D.peca.burstTitulo}</b><span>${D.peca.burstTexto}</span></div></div>`
+            : "";
+        $("#e-previa").innerHTML =
+          `<div class="e-cab"><span class="e-eyebrow">${D.peca.previa}</span><span class="e-selo-v">${icV(vendo)} Versão ${vendo} · ${vNaTela.titulo}${vendo === emUso ? " · em uso" : ""}</span></div>` +
+          burst +
+          `<div class="e-slides">${slidesHtml(vendo, t, 22.2)}</div>` +
+          `<p class="e-leg"><b>Legenda:</b> ${D.peca.legenda}</p>`;
+
+        const lista = D.versoes.filter((v) => v.n <= emUso);
+        const outra = vendo !== emUso;
+        let h = `<h2>${D.peca.versoesTitulo}</h2><p class="e-sub">${D.peca.versoesSub}</p>`;
+        if (outra)
+          h += `<div class="e-vendo" id="e-caixa-vendo" style="opacity:${p(t, 30.05, 30.35)}"><p>${D.peca.vendo}</p><div class="e-acoes"><span class="e-bt e-out e-p" id="e-btn-usar">${icone("check")} ${D.peca.usar}</span><span class="e-bt e-txt e-p">${D.peca.voltarUso}</span></div><p class="e-nota-c">${D.peca.vendoNota}</p></div>`;
+        h +=
+          '<div class="e-lista">' +
+          lista
+            .map((v) => {
+              const cls = v.n === emUso ? "e-em-uso" : v.n === vendo ? "e-vendo-esta" : "";
+              const tag =
+                v.n === emUso
+                  ? `<span class="e-tag">${D.peca.emUso}</span>`
+                  : v.n === vendo
+                    ? `<span class="e-tag e-leve">${D.peca.vendoTag}</span>`
+                    : "";
+              const nova = cena === "C" && v.n === 3;
+              const est = nova ? `style="opacity:${p(t, 22.9, 23.3)}"` : "";
+              return `<div class="e-v ${cls}" data-v="${v.n}" ${est}><span class="e-icv">${icV(v.n)}</span><span class="e-corpo"><span class="e-t">Versão ${v.n} · ${v.titulo}${tag}</span><span class="e-d">${v.oQue}</span><span class="e-d">${v.em}</span></span></div>`;
+            })
+            .join("") +
+          "</div>";
+        if (!outra)
+          h += `<div class="e-desf"><span class="e-bt e-out e-p">${icone("desfazer")} ${D.peca.desfazer}</span></div><p class="e-dica">${cena === "A" ? D.peca.desfazerDica.replace("versão 2", "versão 1") : D.peca.desfazerDica}</p>`;
+        $("#e-versoes").innerHTML = h;
+        aperta('[data-v="1"]', t, 30.0);
+
+        // código da peça: copiar → "Copiado"
+        const ok = cena === "A" && t >= 5.45;
+        $("#e-cod").innerHTML = `<span>${ok ? D.peca.copiado : D.cod}</span>${icone(ok ? "check" : "copiar")}`;
+        aperta("#e-cod", t, 5.4);
+      }
+
+      function seek(t) {
+        // ---- a peça (2,4–8,4: copiar o código; 22,2–36,6: a versão nova)
+        const cenaA = t >= 2.4 && t < 8.4;
+        const cenaC = t >= 22.2 && t < 36.6;
+        mostra("#e-peca", cenaA || cenaC, "block");
+        if (cenaA || cenaC) {
+          entra($("#e-peca"), t, cenaA ? 2.4 : 22.2, cenaA ? 8.4 : 36.6);
+          desenhaPeca(t, cenaA ? "A" : "C");
+          // na cena C a página desce até Versões da peça
+          const desce = cenaC ? p(t, 27.9, 28.7, "inOut") : 0;
+          $("#e-rolagem").style.transform = `translateY(${-270 * desce}px)`;
+          camera("#e-cam-peca", t);
+          if (cenaC && t < 30.05) {
+            const r = $('[data-v="1"]').getBoundingClientRect();
+            posV1 = { x: r.left + r.width * 0.4, y: r.top + r.height / 2 };
+          }
+        }
+
+        // ---- claude.ai (8,4–22,2)
+        const emClaude = t >= 8.4 && t < 22.2;
+        mostra("#navegador", emClaude, "block");
+        if (emClaude) {
+          const nav = $("#navegador");
+          const k = p(t, 8.4, 8.9, "out");
+          const s = p(t, 21.9, 22.2, "inOut");
+          nav.style.transform = `translateY(${lerp(50, 0, k) - s * 30}px) scale(${lerp(0.97, 1, k)})`;
+          nav.style.opacity = k * (1 - s);
+          const enviado = t >= 14.0;
+          mostra("#e-ch-novo", !enviado);
+          mostra("#e-ch-conversa", enviado, "block");
+          if (!enviado) {
+            const txt = digitado(D.claude.pedido, t, 9.3, 13.2);
+            $("#e-txt-c").innerHTML = txt
+              ? txt + (t < 13.8 ? caret : "")
+              : `<span class="e-ph">${D.claude.placeholder}</span>` + (t >= 9.0 ? caret : "");
+            $("#e-campo-c").classList.toggle("e-foco", t >= 9.0);
+            $("#e-btn-enviar").classList.toggle("e-apagado", !txt);
+            aperta("#e-btn-enviar", t, 13.8);
+          } else {
+            const conv = $("#e-ch-conversa");
+            conv.style.opacity = p(t, 14.0, 14.3);
+            const f1 = $("#e-ferr1");
+            surge(f1, t, 15.3);
+            const ok1 = t >= 16.8;
+            f1.innerHTML = `${icone("conectores", "e-ic-c")}<span class="e-con">${D.claude.conector}</span><code>${D.claude.ferramenta1}</code><span class="e-est">${ok1 ? icone("check") : rodando(t)}</span>`;
+            const r1 = $("#e-resp1");
+            surge(r1, t, 17.1);
+            r1.textContent = digitado(D.claude.resposta1, t, 17.1, 18.1);
+            const f2 = $("#e-ferr2");
+            surge(f2, t, 18.3);
+            const ok2 = t >= 19.8;
+            f2.innerHTML = `${icone("conectores", "e-ic-c")}<span class="e-con">${D.claude.conector}</span><code>${D.claude.ferramenta2}</code><span class="e-est">${ok2 ? icone("check") : rodando(t)}</span>`;
+            const r2 = $("#e-resp2");
+            surge(r2, t, 20.1);
+            r2.textContent = digitado(D.claude.resposta2, t, 20.1, 20.8);
+            // a marca do Claude pulsa enquanto ele trabalha
+            const trabalhando = t >= 14.4 && t < 20.8;
+            $("#e-marca-c").innerHTML = svgLogo(D.logo, "e-marca-c");
+            $("#e-marca-c").style.opacity = trabalhando ? 0.55 + 0.45 * Math.abs(Math.sin(t * 3)) : 1;
+            $("#e-marca-c").style.display = t >= 14.4 ? "block" : "none";
+          }
+          camera("#e-cam-claude", t);
+        }
+
+      }
+      window.__ep = { montar, seek, pos: posCursor };
+      })();
+      const $ = (s) => document.querySelector(s);
+      const curvas = {
+        lin: (x) => x,
+        out: (x) => 1 - Math.pow(1 - x, 3),
+        inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+        mola: (x) => {
+          const c1 = 1.70158,
+            c3 = c1 + 1;
+          return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        },
+      };
+      const p = (t, a, b, c = "out") => (t <= a ? 0 : t >= b ? 1 : curvas[c]((t - a) / (b - a)));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const pega = (o, c) => c.split(".").reduce((x, k) => (x ? x[k] : undefined), o);
+      const mostra = (s, sim, modo = "flex") => ($(s).style.display = sim ? modo : "none");
+      const entre = (t, a, b) => t >= a && t < b;
+      let D, E, V1, V3;
+      // tela final: 48 s nos dois primeiros vídeos; o de editar a peça termina antes
+      let FIM = 48.0;
+
+      const GLIFO =
+        "M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z";
+      // o Spinner da marca: o símbolo da SUBIDO com o anel girando
+      const giro = (t, claro = false) => {
+        const cor = claro ? "#fff" : "#0a1f3b";
+        const fundo = claro ? "rgba(255,255,255,.3)" : "rgba(10,31,59,.14)";
+        return `<svg class="gs" viewBox="0 0 24 24" fill="none" style="width:30px;height:30px"><circle cx="12" cy="12" r="10.25" stroke="${fundo}" stroke-width="1.6"/><path d="M12 1.75a10.25 10.25 0 0 1 10.25 10.25" stroke="${cor}" stroke-width="1.6" stroke-linecap="round" transform="rotate(${(t * 400) % 360} 12 12)"/><path fill="${cor}" transform="translate(7.1 7.45) scale(0.0366)" d="${GLIFO}"/></svg>`;
+      };
+      // SuccessCheck: anel fechando e selo
+      const okMini = (k, k2) =>
+        `<svg class="ok-mini" viewBox="0 0 24 24" fill="none" style="transform:scale(${lerp(0.6, 1, k)});opacity:${Math.min(1, k * 2)}"><circle cx="12" cy="12" r="10.25" stroke="#12703f" stroke-width="2" stroke-dasharray="64.5" stroke-dashoffset="${64.5 * (1 - k)}" transform="rotate(-90 12 12)"/><path d="M7.5 12.4l3 3 6-6.4" stroke="#12703f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14" stroke-dashoffset="${14 * (1 - k2)}"/></svg>`;
+      const igSvg = (l) =>
+        `<svg viewBox="${l.viewBox}"><defs><radialGradient id="igr" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.1" stop-color="#FFDD55"/><stop offset="0.5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs><path d="${l.d}" fill="url(#igr)"/></svg>`;
+      const CENAS = {
+        a: "linear-gradient(165deg,#f6dcae 0%,#d39a5f 52%,#5b3b23 100%)",
+        b: "linear-gradient(165deg,#d5e4f2 0%,#7397bb 55%,#27405d 100%)",
+        c: "linear-gradient(165deg,#dcebd5 0%,#83b07d 55%,#2f5632 100%)",
+      };
+      const thumbHtml = (k) =>
+        `<div class="thumb" style="background:${CENAS[k]}"><span class="sol"></span><span class="chao"></span><span class="obj"></span></div>`;
+      const legendaHtml = (s) =>
+        s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/\[([^\]]+)\]/g, '<span class="rot">$1</span>');
+
+      window.__montar = (dados, eventos) => {
+        D = dados;
+        E = eventos;
+        V1 = D.id === "modelo-de-referencia";
+        V3 = D.id === "editar-peca-claude";
+        FIM = D.fim ?? 48.0;
+        if (V3) window.__ep.montar(D, E);
+        document
+          .querySelectorAll("[data-texto]")
+          .forEach((el) => (el.textContent = pega(D, el.dataset.texto) ?? ""));
+        const ativo = V1 ? "Criar" : "Vídeos";
+        $("#menu").innerHTML =
+          `<div class="marca"><svg viewBox="0 0 267.5 247"><path fill="#0a1f3b" d="${GLIFO}"/></svg>Automação de<br>Redes Sociais</div>` +
+          D.menu
+            .map(
+              (g) =>
+                `<div class="g">${g.grupo}</div>` +
+                g.itens
+                  .map(
+                    (i) =>
+                      `<div class="i" data-item="${i}">${i}</div>` +
+                      (i === "Biblioteca"
+                        ? `<div class="i sub" data-item="Modelos">Modelos</div>`
+                        : ""),
+                  )
+                  .join(""),
+            )
+            .join("");
+        if (V1) {
+          $("#ig1").innerHTML = igSvg(D.instagram);
+          $("#novos").innerHTML = D.slidesNovos
+            .map(
+              (s, i) =>
+                `<div class="slide slide-m" id="novo-${i}"><span class="faixa-s"></span><span class="tag">Sua Marca</span><b>${s}</b><i></i><i class="curta"></i></div>`,
+            )
+            .join("");
+          $("#planta").innerHTML = [0, 1, 2]
+            .map(
+              () =>
+                `<div class="slide"><span class="faixa-s"></span><span class="tag">&nbsp;</span><span class="bloco"></span><span class="bloco" style="width:60%"></span><i></i><i class="curta"></i></div>`,
+            )
+            .join("");
+        } else if (!V3) {
+          $("#trilho").innerHTML =
+            ["a", "b", "c"]
+              .map(
+                (k) =>
+                  `<div class="card-c" id="card-${k}">${thumbHtml(k)}<div class="rot-c"><b style="font-weight:500" class="num"></b><span class="sit"></span></div></div>`,
+              )
+              .join("") +
+            `<div class="add-c" id="add-cena"><svg viewBox="0 0 24 24" fill="none" stroke="#0a1f3b" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Adicionar cena</div>`;
+          $("#card-a .thumb").insertAdjacentHTML(
+            "beforeend",
+            `<div class="gerando" id="gerando-a"><span id="gerando-giro"></span>Gerando</div>`,
+          );
+          $("#player").insertAdjacentHTML(
+            "afterbegin",
+            thumbHtml("a").replace(
+              'class="thumb"',
+              'class="thumb" style="width:100%;height:100%;border:0;background:' + CENAS.a + '"',
+            ),
+          );
+          $("#mini").innerHTML = ["a", "c", "b"].map(thumbHtml).join("");
+        }
+      };
+
+      // ---------- cursor
+      const ultimo = {};
+      function centro(sel) {
+        if (typeof sel !== "string") return sel;
+        const el = $(sel);
+        const r = el ? el.getBoundingClientRect() : null;
+        if (r && r.width > 0) ultimo[sel] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        return ultimo[sel] ?? null;
+      }
+      const BLOCOS_V1 = [
+        {
+          ini: 3.0,
+          fim: 7.2,
+          de: { x: 1340, y: 760 },
+          mov: [
+            [3.3, 4.1, "#tres"],
+            [4.55, 5.3, "#op-copiar"],
+            [5.9, 6.7, { x: 1320, y: 700 }],
+          ],
+        },
+        {
+          ini: 7.3,
+          fim: 12.0,
+          de: { x: 1500, y: 820 },
+          mov: [
+            [7.3, 7.75, "#tema"],
+            [9.0, 9.8, { x: 1650, y: 820 }],
+          ],
+        },
+        { ini: 12.1, fim: 16.2, de: { x: 1650, y: 820 }, mov: [[12.3, 13.0, "#b-assunto"]] },
+        {
+          ini: 16.25,
+          fim: 22.2,
+          de: { x: 1400, y: 820 },
+          mov: [
+            [16.4, 17.3, "#b-modelo"],
+            [17.8, 18.7, "#dlg-ok"],
+            [21.0, 21.8, { x: 1650, y: 820 }],
+          ],
+        },
+        { ini: 27.3, fim: 29.4, de: { x: 1200, y: 860 }, mov: [[27.6, 28.7, "#b-ver"]] },
+        { ini: 32.0, fim: 36.6, de: { x: 1500, y: 820 }, mov: [[33.4, 34.7, "#b-criar-com"]] },
+        {
+          ini: 36.7,
+          fim: 42.6,
+          de: { x: 1400, y: 820 },
+          mov: [
+            [36.75, 37.1, "#tema"],
+            [40.2, 41.3, "#btn-gerar"],
+            [42.0, 42.5, { x: 1650, y: 840 }],
+          ],
+        },
+      ];
+      const BLOCOS_V2 = [
+        { ini: 3.0, fim: 7.2, de: { x: 1300, y: 760 }, mov: [[4.4, 5.3, "#b-novo"]] },
+        {
+          ini: 7.3,
+          fim: 12.0,
+          de: { x: 1300, y: 820 },
+          mov: [
+            [7.5, 8.3, "#ch-ideia"],
+            [8.8, 9.5, "#rt-cenas"],
+            [10.2, 11.0, "#b-continuar"],
+          ],
+        },
+        {
+          ini: 12.1,
+          fim: 18.0,
+          de: { x: 1300, y: 760 },
+          mov: [
+            [12.15, 12.8, "#b-ref"],
+            [13.15, 13.7, "#ref-campo"],
+            [14.8, 15.5, "#b-ler"],
+            [16.3, 17.1, { x: 1650, y: 820 }],
+          ],
+        },
+        {
+          ini: 18.05,
+          fim: 23.4,
+          de: { x: 1500, y: 780 },
+          mov: [
+            [18.5, 18.6, "#cena-txt"],
+            [20.9, 21.6, "#b-escrever"],
+          ],
+        },
+        {
+          ini: 23.5,
+          fim: 27.6,
+          de: { x: 1600, y: 820 },
+          mov: [
+            [23.8, 24.5, "#op-sem"],
+            [25.5, 26.3, "#mais"],
+          ],
+        },
+        {
+          ini: 27.7,
+          fim: 33.0,
+          de: { x: 1500, y: 820 },
+          mov: [
+            [27.9, 28.7, "#b-gerar-cena"],
+            [30.2, 31.1, "#dlg-ok"],
+            [32.0, 32.8, { x: 1650, y: 820 }],
+          ],
+        },
+        {
+          ini: 37.9,
+          fim: 43.8,
+          de: { x: 1650, y: 820 },
+          mov: [
+            [38.0, 38.6, "#add-cena"],
+            [39.3, 40.1, "#card-c .thumb"],
+            [42.4, 43.2, { x: 1650, y: 820 }],
+          ],
+        },
+        {
+          ini: 43.9,
+          fim: 48.0,
+          de: { x: 1650, y: 820 },
+          mov: [
+            [44.2, 44.9, "#b-baixar"],
+            [45.8, 46.5, "#b-publicar"],
+          ],
+        },
+      ];
+      function posCursor(t) {
+        if (V3) return window.__ep.pos(t);
+        for (const b of V1 ? BLOCOS_V1 : BLOCOS_V2) {
+          if (t < b.ini || t >= b.fim) continue;
+          let pos = centro(b.de);
+          for (const [a, z, alvo] of b.mov) {
+            const fimPos = centro(alvo) ?? pos;
+            if (t >= z) pos = fimPos;
+            else if (t > a) {
+              const k = curvas.inOut((t - a) / (z - a));
+              pos = { x: lerp(pos.x, fimPos.x, k), y: lerp(pos.y, fimPos.y, k) };
+              break;
+            } else break;
+          }
+          return pos;
+        }
+        return null;
+      }
+      const aperta = (sel, t, c) =>
+        ($(sel).style.transform = t >= c && t < c + 0.15 ? "scale(0.96)" : "none");
+      function entra(el, t, a, dy = 24) {
+        const k = p(t, a, a + 0.45, "out");
+        el.style.opacity = k;
+        el.style.transform = `translateY(${lerp(dy, 0, k)}px)`;
+      }
+      const digita = (txt, t, a, z) => txt.slice(0, Math.round(txt.length * p(t, a, z, "lin")));
+      const caret = (t) => (Math.floor(t * 2.4) % 2 ? "" : '<span class="caret"></span>');
+      function menu(item) {
+        document
+          .querySelectorAll("#menu .i")
+          .forEach((el) => el.classList.toggle("ativo", el.dataset.item === item));
+        $('#menu [data-item="Modelos"]').style.display = item === "Modelos" ? "block" : "none";
+      }
+      function pagina(id, t, a) {
+        document.querySelectorAll(".pg").forEach((el) => (el.style.display = "none"));
+        const pg = $(id);
+        pg.style.display = "block";
+        const k = p(t, a, a + 0.4, "out");
+        pg.style.opacity = k;
+        pg.style.transform = `translateY(${lerp(18, 0, k)}px)`;
+      }
+      function dialogo(t, a, z, ok, titulo, desc, rotulo, busyDe, busyTexto) {
+        const em = entre(t, a, z);
+        mostra("#veu", em);
+        if (!em) return;
+        $("#veu").style.opacity = p(t, a, a + 0.3) * (1 - p(t, z - 0.3, z, "inOut"));
+        const k = p(t, a, a + 0.4, "out");
+        $("#dlg").style.transform = `translateY(${lerp(30, 0, k)}px) scale(${lerp(0.96, 1, k)})`;
+        $("#dlg-t").textContent = titulo;
+        $("#dlg-d").innerHTML = desc;
+        const busy = t >= busyDe;
+        $("#dlg-ok-t").textContent = busy ? busyTexto : rotulo;
+        $("#dlg-giro").innerHTML = busy ? giro(t, true) : "";
+        aperta("#dlg-ok", t, ok);
+      }
+
+      // ---------- V1: Modelos e links de post
+      function seekV1(t) {
+        // passo 1: celular
+        const emCel = entre(t, 2.4, 7.2);
+        mostra("#celular", emCel, "block");
+        if (emCel) {
+          const f = $(".fone");
+          const k = p(t, 2.4, 2.9, "out");
+          f.style.opacity = k * (1 - p(t, 6.9, 7.2, "inOut"));
+          f.style.transform = `translateY(${lerp(40, 0, k)}px)`;
+          aperta("#tres", t, 4.2);
+          const folha = p(t, 4.3, 4.7, "out") * (1 - p(t, 5.9, 6.2, "inOut"));
+          $("#folha").style.transform = `translateY(${lerp(100, 0, folha)}%)`;
+          $("#sombra-f").style.opacity = folha;
+          $("#op-copiar").classList.toggle("marcada", t >= 5.0 && t < 6.0);
+          aperta("#op-copiar", t, 5.4);
+          const toast = p(t, 5.9, 6.2) * (1 - p(t, 6.8, 7.1));
+          $("#toast-f").style.opacity = toast;
+        }
+
+        const emApp = entre(t, 7.2, 48.0);
+        mostra("#app", emApp, "block");
+        if (!emApp) return;
+        const emModelos = entre(t, 29.4, 36.6);
+        menu(emModelos ? "Modelos" : "Criar");
+        if (emModelos) pagina("#pg-modelos", t, 29.4);
+        else pagina("#pg-criar", t, t < 29.4 ? 7.2 : 36.6);
+
+        if (!emModelos) {
+          // tema: link colado (passos 2–6); vazio e depois escrito (passo 8)
+          const tema = $("#tema");
+          const focado = entre(t, 7.8, 29.4) || entre(t, 37.2, 41.4);
+          let html;
+          if (t < 36.6) {
+            html =
+              t >= 8.4
+                ? `https://www.${D.link}`
+                : `<span class="ph">O que você quer criar? Escreva o tema</span>`;
+          } else {
+            const txt = digita(D.tema, t, 37.8, 39.6);
+            html = txt || `<span class="ph">O que você quer criar? Escreva o tema</span>`;
+          }
+          tema.classList.toggle("comtexto", t >= 36.6);
+          tema.innerHTML = (focado && !html.includes("ph") ? html + caret(t) : html) || "";
+          // faixa do link de referência
+          const comFaixa = entre(t, 8.9, 29.4);
+          mostra("#faixa", comFaixa, "block");
+          if (comFaixa) {
+            if (t < 12) entra($("#faixa"), t, 8.9, 14);
+            else (($("#faixa").style.opacity = 1), ($("#faixa").style.transform = "none"));
+            const fase = t < 22.0 ? "inicial" : t < 27.0 ? "lendo" : "pronta";
+            mostra("#faixa-inicial", fase === "inicial");
+            mostra("#faixa-lendo", fase === "lendo", "block");
+            mostra("#faixa-pronta", fase === "pronta", "block");
+            $("#b-assunto").classList.toggle("realce", entre(t, 13.0, 15.8));
+            aperta("#b-modelo", t, 17.4);
+            if (fase === "lendo") {
+              const at = t < 23.6 ? 0 : t < 25.2 ? 1 : 2;
+              $("#etapas").innerHTML = ["Lendo o link", "Medindo os slides", "Entendendo o modelo"]
+                .map(
+                  (s, i) =>
+                    `<span class="${i === at ? "agora" : ""}">${i === at ? giro(t) : ""}${s}</span>${i < 2 ? "<span>·</span>" : ""}`,
+                )
+                .join("");
+            }
+            if (fase === "pronta") {
+              $("#ok-modelo").innerHTML = okMini(p(t, 27.0, 27.5, "out"), p(t, 27.3, 27.7, "out"));
+              entra($("#faixa-pronta"), t, 27.0, 10);
+              aperta("#b-ver", t, 28.8);
+            }
+          }
+          // seletor Modelo e Gerar
+          const comModelo = t >= 36.6;
+          $("#sel-texto").textContent = comModelo ? "Meu modelo" : "Editorial da casa";
+          $("#sel-modelo").classList.toggle("escolhido", comModelo);
+          const gerando = t >= 41.4;
+          const podeGerar = (t >= 8.4 && t < 36.6) || (comModelo && t >= 37.8);
+          $("#btn-gerar").classList.toggle("desligado", !podeGerar && !gerando);
+          $("#gerar-texto").textContent = gerando ? "Gerando…" : "Gerar";
+          $("#gerar-giro").innerHTML = gerando ? giro(t, true) : "";
+          $("#gerar-seta").style.display = gerando ? "none" : "block";
+          aperta("#btn-gerar", t, 41.4);
+          // passo 9: o carrossel pronto, os slides chegando
+          const emSaida = t >= 42.6;
+          mostra("#caixa-criar", !emSaida, "block");
+          mostra("#saida", emSaida, "block");
+          if (emSaida) {
+            entra($("#saida .saida > div"), t, 42.6, 16);
+            entra($(".seta"), t, 42.9, 0);
+            D.slidesNovos.forEach((_, i) => {
+              const el = $("#novo-" + i);
+              const a = 43.3 + i * 0.6;
+              const k = p(t, a, a + 0.5, "mola");
+              el.style.opacity = p(t, a, a + 0.25);
+              el.style.transform = `translateY(${lerp(40, 0, k)}px) scale(${lerp(0.9, 1, k)})`;
+            });
+            $("#saida").parentElement.style.opacity = 1 - p(t, 47.7, 48.0, "inOut");
+          }
+        } else {
+          aperta("#b-criar-com", t, 34.8);
+          document
+            .querySelectorAll("#planta .slide")
+            .forEach((el, i) => entra(el, t, 29.8 + i * 0.25, 14));
+        }
+
+        dialogo(
+          t,
+          17.6,
+          22.0,
+          20.4,
+          "Ler este post pelo Treg?",
+          "<p>A leitura é descontada do saldo da sua conta Treg. Depois, a análise leva de 1 a 3 minutos.</p>",
+          "Ler e analisar",
+          20.4,
+          "Lendo o link…",
+        );
+      }
+
+      // ---------- V2: Criar um vídeo com IA
+      const SLOT = (i) => i * 262;
+      function seekV2(t) {
+        const emApp = entre(t, 2.4, 48.0);
+        mostra("#app", emApp, "block");
+        if (!emApp) return;
+        menu("Vídeos");
+        $("#app").style.opacity = t >= 47.7 ? 1 - p(t, 47.7, 48.0, "inOut") : 1;
+        if (t < 7.2) {
+          pagina("#pg-videos", t, 2.4);
+          aperta("#b-novo", t, 5.4);
+        } else if (t < 12.0) {
+          pagina("#pg-novo", t, 7.2);
+          const ideia = t >= 8.4;
+          $("#ch-ideia").classList.toggle("sel", ideia);
+          aperta("#ch-ideia", t, 8.4);
+          mostra("#quer", ideia, "block");
+          if (ideia) entra($("#quer"), t, 8.5, 16);
+          $("#rt-cenas").classList.toggle("sel", t >= 9.6);
+          aperta("#rt-cenas", t, 9.6);
+          $("#b-continuar").classList.toggle("desligado", t < 9.6);
+          aperta("#b-continuar", t, 11.1);
+        } else if (t < 33.0) {
+          pagina("#pg-cena", t, 12.0);
+          // referência: botão → painel (aberto até o fim, lendo)
+          const aberto = t >= 12.9;
+          mostra("#b-ref", !aberto, "inline-flex");
+          mostra("#painel-ref", aberto, "block");
+          aperta("#b-ref", t, 12.9);
+          if (aberto) {
+            if (t < 14) entra($("#painel-ref"), t, 12.95, 10);
+            $("#ref-campo").classList.toggle("foco", entre(t, 13.8, 15.6));
+            $("#ref-valor").innerHTML =
+              t >= 14.4 ? `https://www.${D.link}` : `<span class="ph">Cole o link do vídeo</span>`;
+            const lendo = t >= 15.6;
+            $("#ler-texto").textContent = lendo ? "Lendo a referência…" : "Ler referência";
+            $("#ler-giro").innerHTML = lendo ? giro(t) : "";
+            $("#b-ler").classList.toggle("desligado", t < 14.4);
+            aperta("#b-ler", t, 15.6);
+          }
+          // o que a cena conta
+          const txt = digita(D.cena, t, 18.6, 21.0);
+          $("#cena-txt").classList.toggle("foco", entre(t, 18.5, 23.4));
+          $("#cena-txt").innerHTML = txt + (entre(t, 18.5, 23.4) ? caret(t) : "") || "&nbsp;";
+          $("#b-escrever").classList.toggle("realce", entre(t, 21.6, 23.2));
+          // narração e duração
+          const sem = t >= 24.6;
+          $("#op-com").classList.toggle("sel", !sem);
+          $("#op-sem").classList.toggle("sel", sem);
+          aperta("#op-sem", t, 24.6);
+          aperta("#mais", t, 26.4);
+          const dur = $("#dur i");
+          dur.style.transform = `scaleX(${t >= 26.45 ? 1.25 : 1})`;
+          aperta("#b-gerar-cena", t, 28.8);
+          $("#b-gerar-cena").textContent = "Gerar cena 1";
+          // rolagem dentro do formulário
+          const fi = $("#form-in");
+          const janela = fi.parentElement.clientHeight;
+          const max = Math.max(0, fi.scrollHeight - janela);
+          const alvo2 = Math.min(max, $("#passo-2").offsetTop - 24);
+          const alvo3 = Math.min(max, $("#passo-3").offsetTop - 24);
+          const k0 = p(t, 18.0, 18.5, "inOut");
+          const k1 = p(t, 23.4, 24.0, "inOut");
+          const k2 = p(t, 27.6, 28.0, "inOut");
+          const y = lerp(lerp(lerp(0, alvo2, k0), alvo3, k1), max, k2);
+          fi.style.transform = `translateY(${-y}px)`;
+        } else if (t < 43.8) {
+          pagina("#pg-linha", t, 33.0);
+          // a cena 1 gerando; pronta em 36,6; depois a 2 e a 3, e a 3 vai para o meio
+          const pronta = t >= 36.6;
+          mostra("#gerando-a", !pronta);
+          $("#gerando-giro").innerHTML = giro(t);
+          const temB = t >= 37.8;
+          const temC = t >= 39.0;
+          mostra("#card-b", temB, "block");
+          mostra("#card-c", temC, "block");
+          const arrasta = p(t, 40.3, 41.9, "inOut");
+          const xA = SLOT(0);
+          const xB = lerp(SLOT(1), SLOT(2), p(t, 40.8, 41.6, "inOut"));
+          const xC = lerp(SLOT(2), SLOT(1), arrasta);
+          const ergue = entre(t, 40.2, 42.0) ? 1 : 0;
+          $("#card-a").style.left = xA + "px";
+          $("#card-b").style.left = xB + "px";
+          $("#card-c").style.left = xC + "px";
+          $("#card-c").style.zIndex = 3;
+          $("#card-c").style.transform = `translateY(${-14 * ergue}px) scale(${1 + 0.04 * ergue})`;
+          $("#card-c .thumb").style.boxShadow = ergue ? "0 24px 50px rgba(10,31,59,.25)" : "none";
+          if (temB) entra($("#card-b .thumb"), t, 37.8, 12);
+          if (temC) {
+            const k = p(t, 39.0, 39.5, "mola");
+            $("#card-c .thumb").style.opacity = p(t, 39.0, 39.25);
+            $("#card-c .thumb").style.transform = `scale(${lerp(0.9, 1, k)})`;
+          }
+          const add = $("#add-cena");
+          add.style.left = (temC ? SLOT(3) : temB ? SLOT(2) : SLOT(1)) + "px";
+          mostra("#add-cena", t >= 37.8);
+          aperta("#add-cena", t, 38.7);
+          const ordem = t >= 42.0 ? ["a", "c", "b"] : ["a", "b", "c"];
+          ordem.forEach((k, i) => ($(`#card-${k} .num`).textContent = `Cena ${i + 1}`));
+          $("#card-a .sit").innerHTML = !pronta
+            ? ""
+            : t < 39.0
+              ? okMini(p(t, 36.6, 37.1), p(t, 36.9, 37.3)) + "Ficou pronta"
+              : "";
+          $("#card-b .sit").innerHTML = "";
+          $("#card-c .sit").innerHTML = "";
+        } else {
+          pagina("#pg-pronto", t, 43.8);
+          $("#b-baixar").classList.toggle("realce", entre(t, 44.9, 45.9));
+          $("#b-publicar").classList.toggle("realce", entre(t, 46.5, 47.6));
+        }
+
+        dialogo(
+          t,
+          29.0,
+          32.6,
+          31.2,
+          "Gerar a cena 1?",
+          '<p>O custo sai da sua conta do provedor e aparece aqui antes de gerar.</p><div class="barras"><i style="width:60%"></i></div>',
+          "Gerar cena 1",
+          31.2,
+          "Enviando…",
+        );
+      }
+
+      window.__seek = (t) => {
+        // gancho
+        mostra("#gancho", t < 2.4);
+        if (t < 2.4) {
+          const g = $("#gancho");
+          const lad = g.querySelector(".ladrilho");
+          lad.style.transform = `scale(${lerp(0.6, 1, p(t, 0.05, 0.6, "mola"))})`;
+          lad.style.opacity = p(t, 0.05, 0.3);
+          [".sobrancelha", "h1", "p"].forEach((s, i) =>
+            entra(g.querySelector(s), t, 0.25 + i * 0.12, 18),
+          );
+          g.style.opacity = 1 - p(t, 2.1, 2.4, "inOut");
+        }
+
+        if (V1) seekV1(t);
+        else if (V3) window.__ep.seek(t);
+        else seekV2(t);
+
+        // fim
+        const emFim = t >= FIM;
+        mostra("#fim", emFim);
+        if (emFim) {
+          [...$("#fim").children].forEach((el, i) => entra(el, t, FIM + 0.05 + i * 0.12, 20));
+          $("#anel-fim").style.strokeDashoffset = 64.5 * (1 - p(t, FIM + 0.2, FIM + 0.8, "out"));
+          $("#selo-fim").style.transform = `scale(${p(t, FIM + 0.7, FIM + 1.05, "mola")})`;
+        }
+
+        // legenda: um passo de cada vez
+        const ini = D.inicios;
+        const i = ini.findIndex((a, j) => t >= a + 0.2 && t < (ini[j + 1] ?? FIM));
+        mostra("#legenda", i >= 0);
+        if (i >= 0) {
+          const a = ini[i] + 0.2;
+          const z = ini[i + 1] ?? FIM;
+          $("#legenda-n").textContent = String(i + 1);
+          $("#legenda-t").innerHTML = legendaHtml(D.passos[i]);
+          const leg = $("#legenda");
+          const k = p(t, a, a + 0.35, "out");
+          leg.style.opacity = k * (1 - p(t, z - 0.25, z, "inOut"));
+          leg.style.transform = `translateX(-50%) translateY(${lerp(20, 0, k)}px)`;
+        }
+
+        // cursor e ondinha
+        const pos = posCursor(t);
+        const cur = $("#cursor");
+        cur.style.display = pos ? "block" : "none";
+        if (pos) cur.style.transform = `translate(${pos.x - 6}px, ${pos.y - 4}px)`;
+        const clique = E.cliques.find((c) => t >= c && t < c + 0.5);
+        const onda = $("#onda");
+        if (clique !== undefined && pos) {
+          const k = (t - clique) / 0.5;
+          const cp = posCursor(clique) || pos;
+          onda.style.display = "block";
+          onda.style.left = cp.x + "px";
+          onda.style.top = cp.y + "px";
+          onda.style.transform = `scale(${lerp(0.3, 1.5, curvas.out(k))})`;
+          onda.style.opacity = 1 - k;
+        } else onda.style.display = "none";
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Como conectar o seu Claude</title>
+    <link rel="stylesheet" href="../../src/design-system/fonts/fonts.css" />
+    <link rel="stylesheet" href="../../src/design-system/tokens.css" />
+    <link rel="stylesheet" href="./estilo.css" />
+    <style>
+      /* ---------- páginas do app (cartão do conector e Autorizar Claude) ---------- */
+      .pagina-app {
+        background: #fff;
+      }
+      .camera {
+        transform-origin: 0 0;
+      }
+      #cartao .camera {
+        padding: 70px 0 0 210px;
+        height: 100%;
+      }
+      .eyebrow-app {
+        font-size: 24px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: rgba(10, 31, 59, 0.55);
+      }
+      .titulo-app {
+        margin: 8px 0 40px;
+        font-size: 60px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .cartao {
+        width: 1500px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .cartao .cab {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .tile {
+        position: relative;
+        border-radius: 24px;
+        background: rgba(10, 31, 59, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cartao .tile {
+        width: 104px;
+        height: 104px;
+      }
+      .cartao .tile svg {
+        width: 58px;
+        height: 58px;
+      }
+      .cartao .tile .ponto {
+        position: absolute;
+        right: -6px;
+        bottom: -6px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        background: #0a1f3b;
+      }
+      .cartao h3 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .cartao .estado {
+        font-size: 28px;
+        color: #4f596b;
+        margin-top: 4px;
+      }
+      .cartao p {
+        margin: 0;
+        font-size: 29px;
+        line-height: 1.45;
+        color: #33415c;
+        max-width: 1300px;
+      }
+      .cartao .codigo {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .cartao code {
+        flex: 1;
+        padding: 20px 24px;
+        border-radius: 14px;
+        background: rgba(10, 31, 59, 0.04);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 27px;
+        color: #33415c;
+      }
+      .cartao .linha-sep {
+        border-top: 1px solid rgba(10, 31, 59, 0.08);
+        padding-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .cartao .forte {
+        font-size: 29px;
+        font-weight: 500;
+        color: #0a1f3b;
+      }
+      .cartao .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-right: 16px;
+        border-radius: 50%;
+        border: 2px solid rgba(10, 31, 59, 0.3);
+        font-size: 22px;
+        vertical-align: 2px;
+      }
+      .cartao .num.feito {
+        background: #0a1f3b;
+        border-color: #0a1f3b;
+        color: #fff;
+      }
+      .cartao .num svg {
+        width: 24px;
+        height: 24px;
+      }
+      .cartao .feito-txt {
+        font-size: 27px;
+        color: #4f596b;
+      }
+      .cartao .acoes-app {
+        display: flex;
+        gap: 16px;
+      }
+      .botao svg.marca {
+        width: 32px;
+        height: 32px;
+      }
+      .botao .ok-ic {
+        width: 30px;
+        height: 30px;
+      }
+      /* no app, o botão de contorno do DS é texto sublinhado (ds/revenue.css) */
+      #cartao .botao.contorno {
+        background: transparent;
+        border-color: transparent;
+        padding: 0 14px;
+        text-decoration: underline;
+        text-decoration-color: rgba(10, 31, 59, 0.25);
+        text-underline-offset: 8px;
+      }
+      /* "Abrir os Recursos do Claude": o outline do DS, com borda */
+      #cartao .botao.contorno-real {
+        background: #fff;
+        border: 2px solid rgba(10, 31, 59, 0.16);
+        color: #0a1f3b;
+      }
+      #cartao .botao.contorno-real svg {
+        width: 30px;
+        height: 30px;
+      }
+      #cartao .botao.navy.apagado {
+        background: #fff;
+        border: 2px solid rgba(10, 31, 59, 0.16);
+        color: #0a1f3b;
+      }
+      .botao > :empty {
+        display: none;
+      }
+      .autorizar {
+        width: 900px;
+        margin: 0 auto;
+        padding-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .autorizar .tile {
+        width: 120px;
+        height: 120px;
+        border-radius: 26px;
+      }
+      .autorizar .tile svg {
+        width: 66px;
+        height: 66px;
+      }
+      .autorizar h2 {
+        margin: 8px 0 0;
+        font-size: 64px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+      }
+      .autorizar .sub {
+        margin: 10px 0 0;
+        font-size: 29px;
+        color: #4f596b;
+      }
+      .autorizar ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid rgba(10, 31, 59, 0.08);
+      }
+      .autorizar li {
+        padding: 13px 0;
+        font-size: 30px;
+        border-bottom: 1px solid rgba(10, 31, 59, 0.08);
+      }
+      .autorizar .nota {
+        font-size: 26px;
+        color: #4f596b;
+      }
+      .autorizar .acoes {
+        display: flex;
+        gap: 16px;
+      }
+      .botao.fantasma {
+        color: #0a1f3b;
+        background: transparent;
+      }
+
+      /* ---------- claude.ai (janela Settings, como nas capturas de 13/11/2026) ---------- */
+      .cl {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        color: #1f1e1d;
+        font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+        overflow: hidden;
+      }
+      .cl .camera {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .cl-topo {
+        height: 92px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 34px;
+        border-bottom: 1px solid #e9e7e3;
+        font-size: 34px;
+        font-weight: 600;
+      }
+      .cl-topo svg {
+        width: 34px;
+        height: 34px;
+      }
+      .cl-corpo {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+      }
+      .cl-lado {
+        width: 430px;
+        flex: none;
+        border-right: 1px solid #e9e7e3;
+        padding: 26px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .cl-busca {
+        height: 58px;
+        border-radius: 14px;
+        background: #f1f0ee;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 0 18px;
+        font-size: 28px;
+        color: #8a8985;
+        margin-bottom: 14px;
+      }
+      .cl-busca svg,
+      .cl-item svg {
+        width: 30px;
+        height: 30px;
+        flex: none;
+      }
+      .cl-item {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 11px 16px;
+        border-radius: 12px;
+        font-size: 29px;
+      }
+      .cl-item.ativo {
+        background: #ecebe8;
+      }
+      .cl-sep {
+        height: 1px;
+        background: #e9e7e3;
+        margin: 10px 18px;
+      }
+      .cl-grupo {
+        font-size: 24px;
+        color: #8a8985;
+        padding: 12px 16px 4px;
+      }
+      .cl-pag {
+        flex: 1;
+        padding: 40px 48px;
+        position: relative;
+        min-width: 0;
+      }
+      .cl-pag h2 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 600;
+      }
+      .cl-cab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .cl-preto {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        height: 64px;
+        padding: 0 26px;
+        border-radius: 14px;
+        background: #1f1e1d;
+        color: #fff;
+        font-size: 29px;
+        font-weight: 500;
+      }
+      .cl-preto svg {
+        width: 26px;
+        height: 26px;
+      }
+      .cl-cinza {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 60px;
+        padding: 0 26px;
+        border-radius: 14px;
+        background: #f0efec;
+        color: #1f1e1d;
+        font-size: 28px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .cl-tabela {
+        margin-top: 30px;
+      }
+      .cl-th,
+      .cl-tr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 8px;
+        border-bottom: 1px solid #efede9;
+        font-size: 28px;
+        min-height: 100px;
+      }
+      .cl-th {
+        color: #73726c;
+        font-size: 25px;
+        min-height: 0;
+      }
+      .cl-tr svg {
+        width: 34px;
+        height: 34px;
+      }
+      .cl-tr .nome {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .cl-tr .nome svg {
+        width: 40px;
+        height: 40px;
+      }
+      .cl-tr .fantasma {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #ecebe8;
+      }
+      .cl-tr .barra-f {
+        width: 260px;
+        height: 22px;
+        border-radius: 8px;
+        background: #efeeeb;
+      }
+      .cl-menu {
+        position: absolute;
+        right: 48px;
+        top: 112px;
+        width: 470px;
+        border-radius: 16px;
+        border: 1px solid #e9e7e3;
+        background: #fff;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+        padding: 10px;
+        display: none;
+        z-index: 5;
+      }
+      .cl-menu .mi {
+        padding: 18px 20px;
+        border-radius: 10px;
+        font-size: 28px;
+      }
+      .cl-menu .mi.ativo {
+        background: #f1f0ee;
+      }
+      /* Capabilities */
+      .cl-linha {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 20px 0;
+        border-bottom: 1px solid #efede9;
+      }
+      .cl-linha.sub {
+        padding-left: 40px;
+        border-bottom: 0;
+      }
+      .cl-linha b {
+        display: block;
+        font-size: 29px;
+        font-weight: 500;
+      }
+      .cl-linha > div > span {
+        display: block;
+        margin-top: 6px;
+        font-size: 25px;
+        color: #73726c;
+        line-height: 1.35;
+      }
+      .cl-alt {
+        width: 66px;
+        height: 38px;
+        border-radius: 999px;
+        background: #3a7bd5;
+        position: relative;
+        flex: none;
+      }
+      .cl-alt i {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      /* Allowed websites */
+      .cl-trilha {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 32px;
+        font-weight: 500;
+      }
+      .cl-trilha svg {
+        width: 30px;
+        height: 30px;
+      }
+      .cl-trilha .sl {
+        color: #a3a29d;
+      }
+      .cl-sel {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 14px;
+        height: 60px;
+        padding: 0 22px;
+        border-radius: 14px;
+        background: #f1f0ee;
+        font-size: 27px;
+        color: #1f1e1d !important;
+        white-space: nowrap;
+        margin-top: 0 !important;
+      }
+      .cl-sel svg {
+        width: 24px;
+        height: 24px;
+      }
+      .cl-campo {
+        flex: 1;
+        height: 70px;
+        border-radius: 14px;
+        background: #f1f0ee;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        font-size: 28px;
+        border: 2px solid transparent;
+      }
+      .cl-campo.foco {
+        border-color: #3a7bd5;
+        background: #fff;
+      }
+      .cl-campo .ph {
+        color: #a3a29d;
+      }
+      .cl-lista {
+        margin-top: 18px;
+        border-radius: 16px;
+        background: #f1f0ee;
+        padding: 6px 22px;
+      }
+      .cl-lista .it {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        font-size: 27px;
+        font-family: "Geist Mono", ui-monospace, monospace;
+      }
+      .cl-lista .it svg {
+        width: 30px;
+        height: 30px;
+      }
+      /* diálogo Add custom connector */
+      .cl-veu {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.32);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .cl-dlg {
+        width: 1000px;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+      }
+      .cl-dlg .cab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px 36px;
+        border-bottom: 1px solid #efede9;
+        font-size: 33px;
+        font-weight: 600;
+      }
+      .cl-dlg .cab svg {
+        width: 30px;
+        height: 30px;
+      }
+      .cl-dlg .meio {
+        padding: 22px 36px 6px;
+      }
+      .cl-dlg .rot {
+        font-size: 27px;
+        font-weight: 500;
+        margin: 8px 0 12px;
+      }
+      .cl-dlg .cx {
+        height: 66px;
+        border-radius: 14px;
+        border: 1.5px solid #dedcd7;
+        display: flex;
+        align-items: center;
+        padding: 0 22px;
+        font-size: 27px;
+        margin-bottom: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .cl-dlg .cx.foco {
+        border-color: #3a7bd5;
+        box-shadow: 0 0 0 4px rgba(58, 123, 213, 0.15);
+      }
+      .cl-radio {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 27px;
+        padding: 8px 0;
+      }
+      .cl-radio i {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid #c9c7c1;
+        flex: none;
+        position: relative;
+      }
+      .cl-radio.on i {
+        border-color: #3a7bd5;
+      }
+      .cl-radio.on i::after {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        background: #3a7bd5;
+      }
+      .cl-badge {
+        padding: 4px 14px;
+        border-radius: 999px;
+        border: 1px solid #dedcd7;
+        font-size: 21px;
+        color: #73726c;
+      }
+      .cl-dlg .pe {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 36px 28px;
+      }
+      .cl-dlg .pe .claro {
+        font-size: 28px;
+        padding: 0 16px;
+      }
+      .aperta {
+        transform: scale(0.96);
+      }
+      /* fim: o selo de conclusão do app */
+      #fim svg.selo-fim {
+        width: 210px;
+        height: 210px;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="gancho" class="cena">
+      <div class="ladrilho" data-logo></div>
+      <div class="sobrancelha">Automação de Redes Sociais</div>
+      <h1 data-texto="tituloGancho"></h1>
+      <p data-texto="linhaGancho"></p>
+    </section>
+
+    <!-- cartão do conector no app (mesmos textos de src/components/mcp-connector.tsx) -->
+    <section id="cartao" class="cena pagina-app">
+      <div class="camera" id="cam-cartao">
+        <div class="eyebrow-app">Ajustes</div>
+        <h2 class="titulo-app">Integrações</h2>
+        <div class="cartao">
+          <div class="cab">
+            <span class="tile"
+              ><span data-logo-svg></span><span class="ponto" id="ponto-conectado"></span
+            ></span>
+            <div>
+              <h3 data-texto="app.titulo"></h3>
+              <div class="estado" id="estado"></div>
+            </div>
+          </div>
+          <p data-texto="app.texto"></p>
+          <div class="linha-sep">
+            <div class="forte">
+              <span class="num" id="num-1"></span><span data-texto="app.passo1"></span>
+            </div>
+            <div id="passo1-corpo" style="display: flex; flex-direction: column; gap: 22px">
+              <div>
+                <div class="botao navy" id="btn-conectar">
+                  <span data-logo-mono></span><span data-texto="app.botao"></span>
+                </div>
+              </div>
+              <div class="codigo">
+                <code data-texto="app.endereco"></code>
+                <div class="botao contorno" id="btn-copiar-endereco"></div>
+              </div>
+            </div>
+            <div class="feito-txt" id="passo1-feito" data-texto="app.passo1Feito"></div>
+          </div>
+          <div class="linha-sep" id="bloco-dominio-app">
+            <div class="forte">
+              <span class="num" id="num-2"></span><span data-texto="app.passo2"></span>
+            </div>
+            <div class="codigo">
+              <code data-texto="app.dominio"></code>
+              <div class="botao contorno" id="btn-copiar-dominio"></div>
+            </div>
+            <div class="acoes-app" id="passo2-acoes">
+              <div class="botao contorno-real" id="btn-recursos">
+                <span data-logo-svg></span><span data-texto="app.abrirRecursos"></span>
+              </div>
+              <div class="botao navy" id="btn-confirmar"></div>
+            </div>
+            <div class="feito-txt" id="passo2-feito" data-texto="app.passo2Feito"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Autorizar Claude (mesmos textos de src/routes/_app/autorizar-claude.tsx) -->
+    <section id="autorizar" class="cena pagina-app">
+      <div class="camera" id="cam-autorizar" style="height: 100%">
+        <div class="autorizar">
+          <span class="tile"><span data-logo-svg></span></span>
+          <div>
+            <div class="eyebrow-app" data-texto="autorizar.eyebrow"></div>
+            <h2 data-texto="autorizar.titulo"></h2>
+            <p class="sub" data-texto="autorizar.texto"></p>
+          </div>
+          <ul id="pode"></ul>
+          <div class="nota" data-texto="autorizar.nota"></div>
+          <div class="acoes">
+            <div class="botao navy" id="btn-autorizar">
+              <span id="aut-giro"></span><span id="aut-texto"></span>
+            </div>
+            <div class="botao fantasma" data-texto="autorizar.cancelar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- claude.ai: janela Settings redesenhada a partir das capturas reais -->
+    <div id="navegador">
+      <div class="barra">
+        <div class="bolinhas"><i></i><i></i><i></i></div>
+        <div class="endereco">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4f596b" stroke-width="2">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          <span id="url"></span>
+        </div>
+      </div>
+      <div class="cl">
+        <div class="camera" id="cam-claude">
+          <div class="cl-topo">
+            <span data-texto="claude.settings"></span><span data-icone="x"></span>
+          </div>
+          <div class="cl-corpo">
+            <aside class="cl-lado" id="cl-lado"></aside>
+            <main class="cl-pag">
+              <div id="pag-conectores">
+                <div class="cl-cab">
+                  <h2 data-texto="claude.conectoresTitulo"></h2>
+                  <div class="cl-preto" id="btn-add">
+                    <span data-icone="mais"></span><span data-texto="claude.adicionar"></span
+                    ><span data-icone="seta"></span>
+                  </div>
+                </div>
+                <div class="cl-menu" id="menu-add">
+                  <div class="mi" data-texto="claude.menuProcurar"></div>
+                  <div class="mi" id="menu-custom" data-texto="claude.menuCustom"></div>
+                </div>
+                <div class="cl-tabela">
+                  <div class="cl-th">
+                    <span data-texto="claude.colunaConector"></span
+                    ><span data-texto="claude.colunaStatus"></span>
+                  </div>
+                  <div class="cl-tr">
+                    <span class="nome"
+                      ><span class="fantasma"></span><span class="barra-f"></span></span
+                    ><span data-icone="check"></span>
+                  </div>
+                  <div class="cl-tr">
+                    <span class="nome"
+                      ><span class="fantasma"></span
+                      ><span class="barra-f" style="width: 200px"></span></span
+                    ><span data-icone="check"></span>
+                  </div>
+                  <div id="linha-nova"></div>
+                </div>
+              </div>
+              <div id="pag-capacidades" style="display: none">
+                <h2 data-texto="claude.capacidades"></h2>
+                <div style="margin-top: 14px">
+                  <div class="cl-linha">
+                    <div>
+                      <b data-texto="claude.artefatos"></b
+                      ><span data-texto="claude.artefatosTexto"></span>
+                    </div>
+                    <span class="cl-alt"><i></i></span>
+                  </div>
+                  <div class="cl-linha" style="border-bottom: 0">
+                    <div>
+                      <b data-texto="claude.arquivos"></b
+                      ><span data-texto="claude.arquivosTexto"></span>
+                    </div>
+                    <span class="cl-alt"><i></i></span>
+                  </div>
+                  <div class="cl-linha sub">
+                    <div>
+                      <b data-texto="claude.internet"></b
+                      ><span data-texto="claude.internetTexto"></span>
+                    </div>
+                    <span class="cl-alt"><i></i></span>
+                  </div>
+                  <div class="cl-linha sub" id="linha-manage">
+                    <div>
+                      <b data-texto="claude.sites"></b><span data-texto="claude.sitesTexto"></span>
+                    </div>
+                    <span class="cl-cinza" id="btn-manage" data-texto="claude.gerenciar"></span>
+                  </div>
+                </div>
+              </div>
+              <div id="pag-sites" style="display: none">
+                <div class="cl-trilha">
+                  <span data-icone="voltar"></span><span data-texto="claude.capacidades"></span
+                  ><span class="sl">/</span><span data-texto="claude.sites"></span>
+                </div>
+                <div class="cl-linha" style="border-bottom: 0; margin-top: 26px">
+                  <div>
+                    <b data-texto="claude.quais"></b><span data-texto="claude.quaisTexto"></span>
+                  </div>
+                  <span class="cl-sel"
+                    ><span data-texto="claude.quaisValor"></span><span data-icone="seta"></span
+                  ></span>
+                </div>
+                <div id="bloco-add">
+                  <div
+                    style="font-size: 29px; font-weight: 500; margin: 22px 0 14px"
+                    data-texto="claude.addSite"
+                  ></div>
+                  <div style="display: flex; gap: 16px">
+                    <div class="cl-campo" id="campo-dominio"><span id="dominio-colado"></span></div>
+                    <span
+                      class="cl-cinza"
+                      id="btn-add-dominio"
+                      style="height: 70px"
+                      data-texto="claude.addBotao"
+                    ></span>
+                  </div>
+                  <div class="cl-lista" id="lista-dom" style="display: none"></div>
+                </div>
+              </div>
+            </main>
+          </div>
+          <div class="cl-veu" id="veu">
+            <div class="cl-dlg" id="dialogo-add">
+              <div class="cab">
+                <span data-texto="claude.dialogoTitulo"></span><span data-icone="x"></span>
+              </div>
+              <div class="meio" id="fase-1">
+                <div class="rot" data-texto="claude.campoNome"></div>
+                <div class="cx" id="campo-nome"><span id="nome-digitado"></span></div>
+                <div class="rot" data-texto="claude.campoUrl"></div>
+                <div class="cx" id="campo-url"><span id="url-colada"></span></div>
+              </div>
+              <!-- Continue → revisão do que foi detectado → Continue → rádios + Add (artigo 11175166) -->
+              <div class="meio" id="fase-2" style="display: none">
+                <div class="rot" data-texto="claude.campoLogin"></div>
+                <div class="cx"><span data-texto="claude.login"></span></div>
+                <div class="rot" data-texto="claude.campoOauth"></div>
+                <div class="cx"><span class="barra-f" style="width: 260px"></span></div>
+              </div>
+              <div class="meio" id="fase-3" style="display: none">
+                <div class="rot" data-texto="claude.campoLogin"></div>
+                <div class="cl-radio on"><i></i><span data-texto="claude.login"></span></div>
+                <div class="cl-radio"><i></i><span data-texto="claude.loginDepois"></span></div>
+                <div class="cl-radio"><i></i><span data-texto="claude.semLogin"></span></div>
+                <div class="rot" style="margin-top: 14px" data-texto="claude.cabecalhos"></div>
+              </div>
+              <div class="pe">
+                <span class="claro" data-texto="claude.cancelar"></span>
+                <span class="cl-preto" id="btn-continuar" data-texto="claude.continuar"></span>
+                <span class="cl-preto" id="btn-continuar-2" data-texto="claude.continuar"></span>
+                <span class="cl-preto" id="btn-add-ok" data-texto="claude.confirmar"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="fim" class="cena">
+      <svg class="selo-fim" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10.25" stroke="rgba(10,31,59,0.1)" stroke-width="1.5" />
+        <circle
+          id="anel-fim"
+          cx="12"
+          cy="12"
+          r="10.25"
+          stroke="#12703f"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-dasharray="64.5"
+          transform="rotate(-90 12 12)"
+        />
+        <path
+          fill="#0a1f3b"
+          transform="translate(7.1 7.45) scale(0.0366)"
+          d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"
+        />
+        <g id="selo-check" style="transform-origin: 19px 19px; transform-box: view-box">
+          <circle cx="19" cy="19" r="4.6" fill="#12703f" stroke="#fff" stroke-width="1.2" />
+          <path
+            d="M16.9 19.1l1.5 1.5 2.8-3.1"
+            stroke="#fff"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </g>
+      </svg>
+      <h1 data-texto="tituloFim"></h1>
+      <p data-texto="linhaFim"></p>
+    </section>
+
+    <div id="legenda"><b id="legenda-n"></b><span id="legenda-t"></span></div>
+    <div id="onda"></div>
+    <svg id="cursor" viewBox="0 0 24 24">
+      <path
+        d="M4 2l16 9.5-7 1.5-3.5 7z"
+        fill="#111"
+        stroke="#fff"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <script>
+      // __seek(t) desenha o instante t. O renderizador anda do quadro 0 ao fim, e o
+      // cursor lembra o último lugar de um alvo que sumiu.
+      const $ = (s) => document.querySelector(s);
+      const curvas = {
+        lin: (x) => x,
+        out: (x) => 1 - Math.pow(1 - x, 3),
+        inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+        mola: (x) => {
+          const c1 = 1.70158,
+            c3 = c1 + 1;
+          return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+        },
+      };
+      const p = (t, a, b, c = "out") => (t <= a ? 0 : t >= b ? 1 : curvas[c]((t - a) / (b - a)));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const pega = (obj, caminho) =>
+        caminho.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
+      const ICONE_COPIAR = `<svg class="ok-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>`;
+      const ICONE_OK = `<svg class="ok-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+      // ícones de traço, no estilo do menu do Claude
+      const ICONES = {
+        x: '<path d="M6 6l12 12M18 6L6 18"/>',
+        mais: '<path d="M12 5v14M5 12h14"/>',
+        seta: '<path d="M6 9l6 6 6-6"/>',
+        voltar: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+        check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        lixo: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+        busca: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',
+        conta: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+        cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+        uso: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5"/>',
+        aparencia:
+          '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/>',
+        capacidades: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>',
+        privacidade: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+        habilidades: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/>',
+        conectores:
+          '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+        plugins: '<path d="M9 3v4M15 3v4M7 7h10v5a5 5 0 0 1-10 0zM12 17v4"/>',
+      };
+      const icone = (n) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[n]}</svg>`;
+      let D, E;
+
+      const svgLogo = (l, cor) =>
+        `<svg viewBox="${l.viewBox}"><path d="${l.d}" fill="${cor || l.color}"/></svg>`;
+
+      window.__montar = (dados, eventos) => {
+        D = dados;
+        E = eventos;
+        document
+          .querySelectorAll("[data-texto]")
+          .forEach((el) => (el.textContent = pega(D, el.dataset.texto) ?? ""));
+        document
+          .querySelectorAll("[data-icone]")
+          .forEach((el) => (el.outerHTML = icone(el.dataset.icone)));
+        document.querySelectorAll("[data-logo]").forEach((el) => (el.innerHTML = svgLogo(D.logo)));
+        document
+          .querySelectorAll("[data-logo-svg]")
+          .forEach((el) => (el.outerHTML = svgLogo(D.logo)));
+        document
+          .querySelectorAll("[data-logo-mono]")
+          .forEach(
+            (el) => (el.outerHTML = svgLogo(D.logo, "#fff").replace("<svg", '<svg class="marca"')),
+          );
+        $("#cl-lado").innerHTML =
+          `<div class="cl-busca">${icone("busca")}<span>${D.claude.busca}</span></div>` +
+          D.claude.menu
+            .map((m) =>
+              m.sep
+                ? '<div class="cl-sep"></div>'
+                : m.grupo
+                  ? `<div class="cl-grupo">${m.grupo}</div>`
+                  : `<div class="cl-item" data-chave="${m.chave}" ${m.chave === "capacidades" ? 'id="nav-rede"' : ""}>${icone(m.icone)}<span>${m.rotulo}</span></div>`,
+            )
+            .join("");
+        $("#pode").innerHTML = D.autorizar.itens.map((i) => `<li>${i}</li>`).join("");
+      };
+
+      // ---- câmera: aproxima a área do clique e volta antes de cada corte
+      const CAMERAS = {
+        // o centro da aproximação é o próprio alvo do clique: ele nunca sai da tela
+        "#cam-cartao": [
+          [3.1, 6.2, ".cartao", 1.1],
+          [18.3, 21.3, "#btn-copiar-dominio", 1.1],
+          [27.4, 29.7, "#btn-confirmar", 1.1],
+        ],
+        "#cam-autorizar": [[14.0, 16.1, ".autorizar .acoes", 1.1]],
+        "#cam-claude": [
+          [8.5, 12.55, "#dialogo-add", 1.14],
+          [12.7, 13.75, "#btn-connect", 1.15],
+          [16.3, 17.9, "#linha-nova .cl-tr > svg", 1.15],
+          [23.6, 26.9, "#btn-add-dominio", 1.18],
+        ],
+      };
+      function camera(id, t) {
+        const cam = $(id);
+        cam.style.transform = "none";
+        const seg = CAMERAS[id].find(([a, z]) => t >= a && t < z);
+        if (!seg) return;
+        const [a, z, alvo, escala] = seg;
+        const el = $(alvo);
+        if (!el) return;
+        const rc = cam.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        if (!r.width) return;
+        const k = p(t, a, a + 0.5, "inOut") * (1 - p(t, z - 0.5, z, "inOut"));
+        const s = 1 + (escala - 1) * k;
+        // o centro do alvo fica onde está e o resto cresce em volta
+        cam.style.transformOrigin = `${r.left + r.width / 2 - rc.left}px ${r.top + r.height / 2 - rc.top}px`;
+        cam.style.transform = `scale(${s})`;
+      }
+
+      // alvo escondido não tem caixa: vale o último lugar em que estava
+      const ultimoLugar = {};
+      function centro(sel) {
+        if (typeof sel !== "string") return sel;
+        const el = $(sel);
+        const r = el ? el.getBoundingClientRect() : null;
+        if (r && r.width > 0)
+          ultimoLugar[sel] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        return ultimoLugar[sel] ?? null;
+      }
+      const BLOCOS = [
+        {
+          ini: 3.0,
+          fim: 6.6,
+          de: { x: 1450, y: 980 },
+          mov: [
+            [3.4, 4.4, "#btn-conectar"],
+            [5.4, 6.3, { x: 1500, y: 980 }],
+          ],
+        },
+        {
+          ini: 7.2,
+          fim: 13.8,
+          de: { x: 1300, y: 800 },
+          mov: [
+            [7.3, 7.75, "#btn-add"],
+            [7.95, 8.35, "#menu-custom"],
+            [8.6, 8.9, "#campo-nome"],
+            [10.0, 10.15, "#campo-url"],
+            [10.9, 11.35, "#btn-continuar"],
+            [11.55, 11.95, "#btn-continuar-2"],
+            [12.15, 12.55, "#btn-add-ok"],
+            [12.75, 13.15, "#btn-connect"],
+          ],
+        },
+        { ini: 13.9, fim: 16.2, de: { x: 1300, y: 900 }, mov: [[14.2, 15.0, "#btn-autorizar"]] },
+        {
+          ini: 18.3,
+          fim: 21.6,
+          de: { x: 1500, y: 980 },
+          mov: [
+            [18.5, 19.2, "#btn-copiar-dominio"],
+            [20.4, 21.3, { x: 1600, y: 980 }],
+          ],
+        },
+        {
+          ini: 21.7,
+          fim: 27.0,
+          de: { x: 1300, y: 800 },
+          mov: [
+            [21.75, 22.15, "#nav-rede"],
+            [22.6, 23.35, "#btn-manage"],
+            [23.55, 23.95, "#campo-dominio"],
+            [25.0, 25.75, "#btn-add-dominio"],
+            [26.1, 26.8, { x: 1500, y: 820 }],
+          ],
+        },
+        // de volta ao app: "Já adicionei o endereço" fecha o passo 2
+        {
+          ini: 27.1,
+          fim: 30.0,
+          de: { x: 1500, y: 980 },
+          mov: [
+            [27.4, 28.1, "#btn-confirmar"],
+            [28.9, 29.7, { x: 1600, y: 980 }],
+          ],
+        },
+      ];
+      function posCursor(t) {
+        for (const b of BLOCOS) {
+          if (t < b.ini || t >= b.fim) continue;
+          let pos = centro(b.de);
+          for (const [a, z, alvo] of b.mov) {
+            const fimPos = centro(alvo) ?? pos;
+            if (t >= z) pos = fimPos;
+            else if (t > a) {
+              const k = curvas.inOut((t - a) / (z - a));
+              pos = { x: lerp(pos.x, fimPos.x, k), y: lerp(pos.y, fimPos.y, k) };
+              break;
+            } else break;
+          }
+          return pos;
+        }
+        return null;
+      }
+      const mostra = (id, sim, modo = "flex") => ($(id).style.display = sim ? modo : "none");
+      const digitado = (texto, t, a, z) =>
+        texto.slice(0, Math.round(texto.length * p(t, a, z, "lin")));
+      const entra = (el, t, a, sai) => {
+        const k = p(t, a, a + 0.45, "out");
+        const s = sai ? p(t, sai - 0.3, sai, "inOut") : 0;
+        el.style.opacity = k * (1 - s);
+        el.style.transform = `translateY(${lerp(30, 0, k) - s * 20}px)`;
+      };
+      const aperta = (sel, t, c) => $(sel)?.classList.toggle("aperta", t >= c && t < c + 0.15);
+      const copiar = (sel, t, c, rotulo) => {
+        const ok = t >= c + 0.05;
+        $(sel).innerHTML =
+          (ok ? ICONE_OK : ICONE_COPIAR) + `<span>${ok ? D.app.copiado : rotulo}</span>`;
+        aperta(sel, t, c);
+      };
+
+      window.__seek = (t) => {
+        // ---- gancho
+        const emGancho = t < 2.4;
+        mostra("#gancho", emGancho);
+        if (emGancho) {
+          const g = $("#gancho");
+          const lad = g.querySelector(".ladrilho");
+          lad.style.transform = `scale(${lerp(0.6, 1, p(t, 0.05, 0.6, "mola"))})`;
+          lad.style.opacity = p(t, 0.05, 0.3);
+          [...g.children].slice(1).forEach((el, i) => {
+            const a = 0.25 + i * 0.12;
+            el.style.opacity = p(t, a, a + 0.4);
+            el.style.transform = `translateY(${lerp(18, 0, p(t, a, a + 0.5))}px)`;
+          });
+          g.style.opacity = 1 - p(t, 2.1, 2.4, "inOut");
+        }
+
+        // ---- cartão do conector (antes; passo 1 feito; os 2 passos feitos)
+        const cartaoA = t >= 2.4 && t < 6.6;
+        const cartaoB = t >= 18.0 && t < 21.6;
+        const cartaoC = t >= 27.0 && t < 30.0;
+        mostra("#cartao", cartaoA || cartaoB || cartaoC, "block");
+        if (cartaoA || cartaoB || cartaoC) {
+          entra(
+            $("#cartao"),
+            t,
+            cartaoA ? 2.4 : cartaoB ? 18.0 : 27.0,
+            cartaoA ? 6.6 : cartaoB ? 21.6 : 30.0,
+          );
+          const feito1 = !cartaoA;
+          const feito2 = cartaoC && t >= 28.3;
+          $("#estado").textContent = feito2
+            ? D.app.estadoDepois
+            : feito1
+              ? D.app.estadoMeio
+              : D.app.estadoAntes;
+          $("#ponto-conectado").style.display = feito2 ? "block" : "none";
+          const num = (id, n, feito) => {
+            $(id).classList.toggle("feito", feito);
+            $(id).innerHTML = feito ? icone("check") : String(n);
+          };
+          num("#num-1", 1, feito1);
+          num("#num-2", 2, feito2);
+          mostra("#passo1-corpo", !feito1);
+          mostra("#passo1-feito", feito1, "block");
+          // no começo o foco é o passo 1: os botões do passo 2 ficam fora do quadro
+          mostra("#passo2-acoes", feito1 && !feito2);
+          mostra("#passo2-feito", feito2, "block");
+          // uma ação navy por tela: o confirmar só é a principal depois do passo 1
+          $("#btn-confirmar").classList.toggle("apagado", !feito1);
+          $("#btn-confirmar").innerHTML = ICONE_OK + `<span>${D.app.confirmar}</span>`;
+          aperta("#btn-conectar", t, 4.8);
+          aperta("#btn-confirmar", t, 28.2);
+          // "Conectar ao Claude" copia o endereço: o botão dele vira "Copiado"
+          copiar("#btn-copiar-endereco", t, cartaoA ? 4.8 : 99, D.app.copiarEndereco);
+          copiar("#btn-copiar-dominio", t, cartaoB ? 19.8 : 99, D.app.copiar);
+          camera("#cam-cartao", t);
+        }
+
+        // ---- claude.ai: conectores (6,6–13,8 e 16,2–18,0) e Sites permitidos (21,6–27,0)
+        const emCon = (t >= 6.6 && t < 13.8) || (t >= 16.2 && t < 18.0);
+        const emRede = t >= 21.6 && t < 27.0;
+        mostra("#navegador", emCon || emRede, "block");
+        if (emCon || emRede) {
+          const nav = $("#navegador");
+          const ini = t < 13.8 ? 6.6 : t < 18.0 ? 16.2 : 21.6;
+          const fim = t < 13.8 ? 13.8 : t < 18.0 ? 18.0 : 27.0;
+          const k = p(t, ini, ini + 0.5, "out");
+          const s = p(t, fim - 0.3, fim, "inOut");
+          nav.style.transform = `translateY(${lerp(50, 0, k) - s * 30}px) scale(${lerp(0.97, 1, k)})`;
+          nav.style.opacity = k * (1 - s);
+          const naCap = emRede && t >= 22.2;
+          const nosSites = emRede && t >= 23.4;
+          $("#url").textContent = naCap ? D.claude.urlRede : D.claude.url;
+          document.querySelectorAll(".cl-item[data-chave]").forEach((el) => {
+            el.classList.toggle(
+              "ativo",
+              el.dataset.chave === (naCap ? "capacidades" : "conectores"),
+            );
+          });
+          aperta("#nav-rede", t, 22.2);
+          mostra("#pag-conectores", !naCap, "block");
+          mostra("#pag-capacidades", naCap && !nosSites, "block");
+          mostra("#pag-sites", nosSites, "block");
+          if (naCap) $("#pag-capacidades").style.opacity = p(t, 22.25, 22.55);
+          if (nosSites) $("#pag-sites").style.opacity = p(t, 23.45, 23.75);
+          aperta("#btn-manage", t, 23.4);
+
+          // a linha do conector entra depois do "Add"; o status vira o check depois da autorização
+          const temNovo = t >= 12.7;
+          const conectado = t >= 16.2;
+          $("#linha-nova").innerHTML = temNovo
+            ? `<div class="cl-tr" style="opacity:${p(t, 12.7, 13.0)}"><span class="nome">${svgLogo(D.logo)}<span>${D.claude.nomeConector}</span></span>${
+                conectado
+                  ? icone("check")
+                  : `<span class="cl-cinza" id="btn-connect">${D.claude.conectar}</span>`
+              }</div>`
+            : "";
+          if (temNovo && !conectado) aperta("#btn-connect", t, 13.2);
+          aperta("#btn-add", t, 7.8);
+          const menu = t >= 7.85 && t < 8.45;
+          $("#menu-add").style.display = menu ? "block" : "none";
+          if (menu) {
+            $("#menu-add").style.opacity = p(t, 7.85, 8.05);
+            $("#menu-custom").classList.toggle("ativo", t >= 8.2);
+          }
+
+          const veu = t >= 8.45 && t < 12.7;
+          mostra("#veu", veu);
+          if (veu) {
+            $("#veu").style.opacity = p(t, 8.45, 8.75) * (1 - p(t, 12.5, 12.7));
+            const dk = p(t, 8.45, 8.85, "out");
+            $("#dialogo-add").style.transform =
+              `translateY(${lerp(24, 0, dk)}px) scale(${lerp(0.97, 1, dk)})`;
+            const nome = digitado(D.claude.nomeConector, t, 8.9, 10.0);
+            $("#nome-digitado").innerHTML =
+              nome + (t >= 8.9 && t < 10.0 ? '<span class="caret"></span>' : "");
+            $("#campo-nome").classList.toggle("foco", t >= 8.85 && t < 10.2);
+            $("#campo-url").classList.toggle("foco", t >= 10.2 && t < 11.4);
+            $("#url-colada").textContent = t >= 10.8 ? D.app.endereco : "";
+            // Continuar → revisão do login → Continuar → Adicionar
+            const fase = t >= 12.05 ? 3 : t >= 11.45 ? 2 : 1;
+            mostra("#fase-1", fase === 1, "block");
+            mostra("#fase-2", fase === 2, "block");
+            mostra("#fase-3", fase === 3, "block");
+            mostra("#btn-continuar", fase === 1, "inline-flex");
+            mostra("#btn-continuar-2", fase === 2, "inline-flex");
+            mostra("#btn-add-ok", fase === 3, "inline-flex");
+            aperta("#btn-continuar", t, 11.4);
+            aperta("#btn-continuar-2", t, 12.0);
+            aperta("#btn-add-ok", t, 12.6);
+          }
+
+          // Sites permitidos: cola o endereço e adiciona
+          if (nosSites) {
+            $("#campo-dominio").classList.toggle("foco", t >= 24.0 && t < 25.8);
+            $("#dominio-colado").innerHTML =
+              t >= 24.6 && t < 25.8
+                ? D.app.dominio
+                : `<span class="ph">${D.claude.addSitePh}</span>`;
+            aperta("#btn-add-dominio", t, 25.8);
+            const lista = $("#lista-dom");
+            lista.style.display = t >= 25.85 ? "block" : "none";
+            if (t >= 25.85) {
+              lista.style.opacity = p(t, 25.85, 26.2);
+              lista.innerHTML = `<div class="it"><span>${D.app.dominio}</span>${icone("lixo")}</div>`;
+            }
+          }
+          camera("#cam-claude", t);
+        }
+
+        // ---- Autorizar Claude (13,8–16,2)
+        const emAut = t >= 13.8 && t < 16.2;
+        mostra("#autorizar", emAut, "block");
+        if (emAut) {
+          entra($("#autorizar"), t, 13.8, 16.2);
+          const pend = t >= 15.6;
+          $("#aut-texto").textContent = pend ? D.autorizar.carregando : D.autorizar.botao;
+          // Spinner do app: o símbolo AI parado e o anel girando
+          $("#aut-giro").innerHTML = pend
+            ? `<svg class="giro" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.25" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><g transform="rotate(${(t - 15.6) * 720} 12 12)"><path d="M12 1.75a10.25 10.25 0 0 1 10.25 10.25" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g><path fill="#fff" transform="translate(7.1 7.45) scale(0.0366)" d="M153 0L202.5 0L202.5 247L171.5 247L171.5 28.3L36.5 247L0 247ZM235.5 0L267.5 0L267.5 247L235.5 247Z"/></svg>`
+            : "";
+          aperta("#btn-autorizar", t, 15.6);
+          camera("#cam-autorizar", t);
+        }
+
+        // ---- fim: o selo de conclusão do app
+        const emFim = t >= 30.0;
+        mostra("#fim", emFim);
+        if (emFim) {
+          const selo = $("#fim .selo-fim");
+          selo.style.transform = `scale(${lerp(0.6, 1, p(t, 30.05, 30.47, "mola"))})`;
+          selo.style.opacity = p(t, 30.05, 30.25);
+          $("#anel-fim").style.strokeDashoffset = 64.5 * (1 - p(t, 30.17, 30.79, "out"));
+          $("#selo-check").style.transform = `scale(${p(t, 30.69, 31.07, "mola")})`;
+          [...$("#fim").children].slice(1).forEach((el, i) => {
+            const a = 30.3 + i * 0.12;
+            el.style.opacity = p(t, a, a + 0.4);
+            el.style.transform = `translateY(${lerp(20, 0, p(t, a, a + 0.5))}px)`;
+          });
+        }
+
+        // ---- legenda dos 6 passos
+        const passos = [
+          [2.6, 6.6],
+          [6.8, 12.65],
+          [12.7, 18.0],
+          [18.2, 21.6],
+          [21.8, 27.0],
+          [27.2, 30.0],
+        ];
+        const i = passos.findIndex(([a, z]) => t >= a && t < z);
+        mostra("#legenda", i >= 0);
+        if (i >= 0) {
+          const [a, z] = passos[i];
+          $("#legenda-n").textContent = String(i + 1);
+          $("#legenda-t").textContent = D.passos[i].replace(/\[([^\]]+)\]/g, "$1");
+          const leg = $("#legenda");
+          const k = p(t, a, a + 0.35, "out");
+          const s = p(t, z - 0.25, z, "inOut");
+          leg.style.opacity = k * (1 - s);
+          leg.style.transform = `translateX(-50%) translateY(${lerp(20, 0, k)}px)`;
+        }
+
+        // ---- cursor e ondinha (depois da câmera: segue o alvo já aproximado)
+        const pos = posCursor(t);
+        const cur = $("#cursor");
+        cur.style.display = pos ? "block" : "none";
+        if (pos) cur.style.transform = `translate(${pos.x - 6}px, ${pos.y - 4}px)`;
+        const clique = E.cliques.find((c) => t >= c && t < c + 0.5);
+        const onda = $("#onda");
+        if (clique !== undefined && pos) {
+          const k = (t - clique) / 0.5;
+          const cp = posCursor(clique) || pos;
+          onda.style.display = "block";
+          onda.style.left = cp.x + "px";
+          onda.style.top = cp.y + "px";
+          onda.style.transform = `scale(${lerp(0.3, 1.5, curvas.out(k))})`;
+          onda.style.opacity = 1 - k;
+        } else onda.style.display = "none";
+      };
+    </script>
+  </body>
+</html>
